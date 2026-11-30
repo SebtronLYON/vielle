@@ -505,7 +505,7 @@ html.acc{--page:#000;--bg:#000;--fg:#fff;--mut:#e0e0e0;--bd:#fff;--card:#000;fon
    <div class="row"><label>Volume du buzz<input type="range" id="vbz" min="0" max="200" value="100"></label></div>
    <div class="row"><button id="bsr" class="mbt sndb on" aria-label="Cordes frottées" title="Cordes frottées (son de la roue qui tourne)"></button><select id="ckey" aria-label="Accord des cordes"><option value="0">DO SOL</option><option value="-5">SOL RÉ</option><option value="2">RÉ LA</option><option value="-3">LA MI</option><option value="4">MI SI</option></select><label>Volume des cordes<input type="range" id="vcr" min="0" max="200" value="100"></label></div>
   </div></details>
-  <span hidden><input type="checkbox" id="vcp" checked></span>
+  <span hidden><input type="checkbox" id="vcp"></span>
   <details name="cacc" class="acc"><summary>Voix</summary><div class="accb">
   <div class="row"><label>Langue de la voix<select id="vox"><option value="fr-FR">français (un, deux… / do, ré…)</option><option value="en-US">English (one, two… / C, D…)</option></select></label><label>Octave de ma voix<select id="voc"><option value="-12">une octave sous le clavier</option><option value="0">à la hauteur du clavier</option></select></label><label>Volume voix<input type="range" id="voxv" min="0" max="100" value="100"></label>
    <span hidden><select id="vmd"><option value="rec">rec</option></select><select id="vsx"><option value="f">f</option></select><select id="vvx"></select><input type="range" id="vadv" value="120"><button id="vtest"></button></span></div>
@@ -2381,7 +2381,7 @@ function render(){
  const ks=[...new Set(Array.from({length:bpt},(_,i)=>msnOf(i)))];$q('mfSnd').value=ks.length===1?ks[0]:'';
  $q('mfVox').setAttribute('aria-pressed',String(vox));$q('mfKon').setAttribute('aria-pressed',String(kon));
  $q('mfVoxVol').value=mvv;$q('mfVoxVolVal').textContent=mvv+' %';
- $q('mfPoly').setAttribute('aria-pressed',String(mpn>0));$q('mfPolyN').textContent=(mpn||3)+' coups par mesure';
+ $q('mfPoly').setAttribute('aria-pressed',String(mpn>0));$q('mfPolyN').textContent=(mpn||Math.min(16,bpt*2))+' coups par mesure';
  $q('mfPolyVol').value=pvvX;$q('mfPolyVolVal').textContent=pvvX+' %';
  root.querySelectorAll('.mfMsub').forEach(b=>b.classList.toggle('on',+b.dataset.v===msub));
  ['mfMetBtn','mfVoxBtn','mfPolyBtn'].forEach(id=>{const f=$q(id).querySelector('.vf');if(f){const v=id==='mfMetBtn'?+$q('mvl').value:id==='mfVoxBtn'?(mkn?mkv:mvv):pvvX;f.style.height=Math.max(0,Math.min(100,v))+'%'}});
@@ -2428,7 +2428,8 @@ $q('mfCountReset').onclick=()=>{cyOff=cyN;$q('mfCount').textContent='Mesures : 0
 /* boutons Click / Voix / Poly : toucher = marche-arrêt, glisser = volume (moteur existant) */
 volBtn($q('mfMetBtn'),()=>+$q('mvl').value,v=>{$q('mvl').value=v;$q('mvl').dispatchEvent(new Event('input'))},()=>{const c=$q('clk');c.checked=!c.checked;c.dispatchEvent(new Event('change'))});
 volBtn($q('mfVoxBtn'),()=>mkn?mkv:mvv,v=>{if(mkn)mkv=v;else mvv=v},()=>{const on=!($q('vmt').checked||mkn);if(on){if(lastKon){mkn=true;$q('vmt').checked=false}else{$q('vmt').checked=true;mkn=false}}else{lastKon=mkn;$q('vmt').checked=false;mkn=false}vmSet()});
-volBtn($q('mfPolyBtn'),()=>pvvX,v=>{pvvX=v},()=>{$q('mply').click()});
+const polyTog=()=>{const was=mpn>0;$q('mply').click();if(!was&&mpn>0){mpn=Math.min(16,Math.max(2,bpt*2));$q('mpn').textContent=mpn}};
+volBtn($q('mfPolyBtn'),()=>pvvX,v=>{pvvX=v},polyTog);
 /* popups */
 const pops=[...document.querySelectorAll('#mfpw .mfPop')];
 const openPop=(id,btn)=>{const p=$q(id);p.hidden=false;p._btn=btn;lastSig='';(p.querySelector('select,input,button:not(.mfPopX)')||p.querySelector('.mfPopX')).focus()};
@@ -2453,9 +2454,9 @@ $q('mfVox').onclick=()=>{const c=$q('vmt');c.checked=!c.checked;if(c.checked)mkn
 $q('mfKon').onclick=()=>{mkn=!mkn;if(mkn)$q('vmt').checked=false;vmSet()};
 $q('mfVoxVol').oninput=e=>{mvv=+e.target.value;if(mkn)mkv=+e.target.value;lastSig=''};
 /* poly */
-$q('mfPoly').onclick=()=>$q('mply').click();
-$q('mfPolyM').onclick=()=>{if(mpn===0)$q('mply').click();$q('mpm').click()};
-$q('mfPolyP').onclick=()=>{if(mpn===0)$q('mply').click();$q('mpa').click()};
+$q('mfPoly').onclick=polyTog;
+$q('mfPolyM').onclick=()=>{if(mpn===0)polyTog();$q('mpm').click()};
+$q('mfPolyP').onclick=()=>{if(mpn===0)polyTog();$q('mpa').click()};
 $q('mfPolyVol').oninput=e=>{pvvX=+e.target.value;lastSig=''};
 requestAnimationFrame(loop);
 window.mqRefresh=()=>{lastSig=''};
