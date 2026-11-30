@@ -2497,6 +2497,7 @@ $q('mfPoly').onclick=polyTog;
 $q('mfPolyM').onclick=()=>{if(mpn===0)polyTog();$q('mpm').click()};
 $q('mfPolyP').onclick=()=>{if(mpn===0)polyTog();$q('mpa').click()};
 $q('mfPolyVol').oninput=e=>{pvvX=+e.target.value;lastSig=''};
+if(mpn===0)polyTog();
 requestAnimationFrame(loop);
 window.mqRefresh=()=>{lastSig=''};
 })();
