@@ -367,7 +367,7 @@ html.acc{--page:#000;--bg:#000;--fg:#fff;--mut:#e0e0e0;--bd:#fff;--card:#000;fon
 #mfq .mfCell{overflow:visible}
 </style></head><body>
 <div id="top"><div id="hb"><span class="hbt">Vielle à roue</span><span class="hbr"><span class="hbz"><button id="hzm" class="hbb" aria-label="Réduire l'affichage" title="Réduire l'affichage">A−</button><b id="hzv">100 %</b><button id="hzp" class="hbb" aria-label="Agrandir l'affichage" title="Agrandir l'affichage">A+</button></span><button id="hfs" class="hbb hbi" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="hmn" class="hbb hbm" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="hbl">Menu</span></button></span></div>
-<div id="hmp" class="pop" hidden><button class="hmi" data-a="fs">Plein écran</button><button class="hmi" data-a="ci" id="hci">Précompte de 4 temps : oui</button><button class="hmi" data-a="z100">Affichage 100 %</button><button class="hmi" data-a="about">À propos</button><div id="hab" hidden>Vielle à roue — outil pédagogique : coup de poignet, clavier main gauche, métronome, bourdons.<br>Application proposée par Sébastien Tron.</div></div>
+<div id="hmp" class="pop" hidden><button class="hmi" data-a="fs">Plein écran</button><button class="hmi" data-a="ci" id="hci">Précompte de 4 temps : oui</button><button class="hmi" data-a="z100">Affichage 100 %</button><button class="hmi" data-a="about">Crédit / Infos / liens</button><div id="hab" hidden>Vielle à roue — outil pédagogique : coup de poignet, clavier main gauche, métronome, bourdons.<br>Application proposée par Sébastien Tron.</div></div>
 <div id="tin">
  <div id="tp"><button class="p" id="play" title="Lecture / arrêt">▶</button>
  <label><span class="bl"><span>BPM</span><b id="bv">130</b></span><span class="br"><button id="bm" title="BPM −">−</button><input type="range" id="bpm" min="30" max="240" value="130"><button id="bp" title="BPM +">+</button></span></label></div>
@@ -537,7 +537,6 @@ html.acc{--page:#000;--bg:#000;--fg:#fff;--mut:#e0e0e0;--bd:#fff;--card:#000;fon
   <div class="row"><button id="dsa" class="mbt" aria-pressed="false" title="Standalone : les bourdons sonnent seuls, sans le play/stop général">Standalone</button><button id="dsl">Sol + Do</button><button id="dst">Tout couper</button></div></div>
 </section>
 </div>
-<footer id="cred"><span>— Application proposée par Sébastien Tron —</span></footer>
 <script>
 const $=id=>document.getElementById(id);
 function mkBank(cfg){const K=cfg.key,KF=K+"F";
