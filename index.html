@@ -372,6 +372,27 @@ html.acc{--page:#000;--bg:#000;--fg:#fff;--mut:#e0e0e0;--bd:#fff;--card:#000;fon
 #mfpw .mfRow2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #mfq svg:focus{outline:none}#mfq svg:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:12px}
 #mfq .mfCell{overflow:visible}
+
+#mfq .mfCellDial{position:relative}
+#mfq .mfHead{position:absolute;top:4px;left:6px;z-index:2;margin:0}
+#mfq .mfHead .mfCount{margin-left:0;font-size:.8rem}
+#mfq .mfHead .mfSmall{min-width:34px;min-height:34px;width:34px;height:34px;font-size:1rem;padding:0}
+#mfq{margin-top:0}
+@media (min-width:900px){#mfq .mfBody{max-width:1500px}#mfq .mfQuad{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:auto;align-items:stretch}}
+@media (min-width:900px){
+#mfq .mfCellCtl .mfBar{flex-wrap:nowrap;gap:6px;justify-content:center}
+#mfq .mfCellCtl .mfPm{width:50px;min-width:0;height:54px;min-height:0;font-size:1.7rem;padding:0;flex:none}
+#mfq .mfCellCtl .mfPlay{width:70px;height:70px;font-size:1.9rem;flex:none}
+#mfq .mfCellCtl .mfCtlBtns{flex-wrap:nowrap;gap:5px}
+#mfq .mfCtlBtns .mfSplit{flex:1 1 0;min-width:0}
+#mfq .mfCtlBtns .mfSplit .mfIcoBtn{padding:10px 2px 4px!important;font-size:.72rem;min-width:0}
+#mfq .mfCtlBtns .mfSplit .mfIcoBtn b{font-size:.72rem}
+#mfq .mfSplit .mfGear{width:24px!important;min-width:0;padding:0 2px!important;height:auto!important;border-radius:0}
+#mfq .mfSplit .mfIcoBtn svg{width:26px!important;height:26px!important}
+#mfq .mfPcts{flex-wrap:wrap;justify-content:center}
+#mfq .mfPcts .chip{min-height:34px;padding:2px 10px;font-size:.8rem}
+}
+#mfq .mfPads[style*="--cols: 8"] .mfUp b,#mfq .mfPads[style*="--cols:8"] .mfUp b{font-size:.78rem;letter-spacing:-.5px}
 </style></head><body>
 <div id="top"><div id="hb"><span class="hbt">Vielle à roue</span><span class="hbr"><span class="hbz"><button id="hzm" class="hbb" aria-label="Réduire l'affichage" title="Réduire l'affichage">A−</button><b id="hzv">100 %</b><button id="hzp" class="hbb" aria-label="Agrandir l'affichage" title="Agrandir l'affichage">A+</button></span><button id="hfs" class="hbb hbi" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="hmn" class="hbb hbm" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="hbl">Menu</span></button></span></div>
 <div id="hmp" class="pop" hidden><button class="hmi" data-a="fs">Plein écran</button><button class="hmi" data-a="ci" id="hci">Précompte de 4 temps : oui</button><button class="hmi" data-a="z100">Affichage 100 %</button><button class="hmi" data-a="about">Crédit / Infos / liens</button><div id="hab" hidden>Vielle à roue — outil pédagogique : coup de poignet, clavier main gauche, métronome, bourdons.<br>Application proposée par Sébastien Tron.</div></div>
@@ -390,9 +411,9 @@ html.acc{--page:#000;--bg:#000;--fg:#fff;--mut:#e0e0e0;--bd:#fff;--card:#000;fon
 <div class="tbg g3"><button id="tbl" aria-label="Boucle" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 013-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 01-3 3H4"/></svg><span>BOUCLE</span></button></div></div></div>
 <div id="cols">
 <section id="M" style="grid-column:1/-1"><h1 class="h1a"><span class="hl"><button class="grip" title="Glisser pour changer la zone de place" aria-label="Déplacer la zone">⠿</button><button class="chev" title="Replier / déplier la zone" aria-label="Replier ou déplier" aria-expanded="true"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ttl"><b>Métronome</b><small>click</small></span></span><span class="hact"><button id="mun" class="mbt" aria-label="Annuler" title="Annuler" disabled><svg viewBox="0 0 24 24" width="1.55em" height="1.55em" aria-hidden="true" fill="currentColor" stroke="none" style="display:block;margin:auto"><g><path d="M2.6 8 8.8 4.4a.9.9 0 0 1 1.4.8V6.7H14a5 5 0 0 1 0 10H9.2a1.3 1.3 0 0 1 0-2.6H14a2.4 2.4 0 0 0 0-4.8H10.2v1.5a.9.9 0 0 1-1.4.8L2.6 8.7a.4.4 0 0 1 0-.7z" transform="translate(0 .6)"/></g></svg></button><button id="mrd" class="mbt" aria-label="Rétablir" title="Rétablir" disabled><svg viewBox="0 0 24 24" width="1.55em" height="1.55em" aria-hidden="true" fill="currentColor" stroke="none" style="display:block;margin:auto"><g transform="translate(24 0) scale(-1 1)"><path d="M2.6 8 8.8 4.4a.9.9 0 0 1 1.4.8V6.7H14a5 5 0 0 1 0 10H9.2a1.3 1.3 0 0 1 0-2.6H14a2.4 2.4 0 0 0 0-4.8H10.2v1.5a.9.9 0 0 1-1.4.8L2.6 8.7a.4.4 0 0 1 0-.7z" transform="translate(0 .6)"/></g></svg></button><button id="mrs" class="mbt" aria-label="Réinitialiser" title="Réinitialiser le métronome (réglage de base) — on peut annuler">⟲</button><button id="mop" class="mbt" aria-label="Ouvrir" title="Ouvrir un métronome enregistré">📂<span class="hw"> Ouvrir</span></button><button id="msv" class="mbt" aria-label="Enregistrer" title="Enregistrer (remplace le fichier ouvert)">💾<span class="hw"> Enregistrer</span></button><button id="msa" class="mbt" aria-label="Enregistrer sous" title="Enregistrer sous… (choisir dossier et nom)">＋<span class="hw"> Enregistrer sous…</span></button><button class="mbt fsb" aria-label="Plein écran" title="Plein écran (Échap pour sortir)"><svg class="fx" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3.5"/><g class="fo"><path d="M13 11l5-5M13 6h5v5M11 13l-5 5M6 13v5h5"/></g><g class="fc"><path d="M18 6l-5 5M13 6v5h5M6 18l5-5M11 18v-5H6"/></g></svg></button></span><span class="hmid"><span class="kw"><div class="zk zkv" data-v="M"><i></i></div><span class="kl" data-lv="M">80%</span></span><span class="kw"><div class="zk" data-n="M"><i></i></div><span class="kl" data-lp="M">0</span></span><button class="zms" data-so="M" title="Solo (n’écouter que cette zone)">S</button><button class="zms" data-mu="M" title="Mute (couper cette zone)">M</button></span></h1>
-<div id="mfq"><div class="mfHead"><span class="mfCntBox"><span class="mfCount" id="mfCount" aria-live="off">Mesures : 0</span><button class="btn mfSmall" id="mfCountReset" aria-label="Remettre le compteur de mesures à zéro">↺</button></span></div><div class="mfBody">
+<div id="mfq"><div class="mfZ" id="mfZ"><div class="mfBody">
     <div class="mfQuad">
-      <div class="mfCell mfCellDial">
+      <div class="mfCell mfCellDial"><div class="mfHead"><span class="mfCntBox"><span class="mfCount" id="mfCount" aria-live="off">Mesures : 0</span><button class="btn mfSmall" id="mfCountReset" aria-label="Remettre le compteur de mesures à zéro">↺</button></span></div>
         <div class="mfDialBox">
           <svg id="mfDial" class="mfDial" viewBox="0 0 200 200" role="slider" tabindex="0" aria-label="Molette du tempo" aria-valuemin="30" aria-valuemax="220" aria-valuenow="100" aria-valuetext="100 noires par minute">
             <path id="mfArcBg" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
@@ -424,7 +445,7 @@ html.acc{--page:#000;--bg:#000;--fg:#fff;--mut:#e0e0e0;--bd:#fff;--card:#000;fon
         <div class="mfPick" id="mfPick" hidden role="group" aria-label="Choisir le son"></div>
       </div>
     </div>
-  </div></div>
+  </div></div></div>
  <div class="row" id="mp" style="flex-wrap:nowrap"></div>
  <div id="mvy" class="mvy" hidden><small id="mvn"></small><b id="mvs"></b><div id="mvr" class="vyr"></div></div>
  <div class="mdl"><canvas id="mdc"></canvas><button class="p" id="mplay" aria-label="Lecture / arrêt">▶</button><b id="mbpm">130</b><button id="mm" aria-label="BPM −">−</button><button id="mpl" aria-label="BPM +">+</button></div>
@@ -2394,11 +2415,21 @@ function render(){
  root.querySelectorAll('.mfMsub').forEach(b=>b.classList.toggle('on',+b.dataset.v===msub));
  ['mfMetBtn','mfVoxBtn','mfPolyBtn'].forEach(id=>{const f=$q(id).querySelector('.vf');if(f){const v=id==='mfMetBtn'?+$q('mvl').value:id==='mfVoxBtn'?(mkn?mkv:mvv):pvvX;f.style.height=Math.max(0,Math.min(100,v))+'%'}});
 }
+
+/* ajustement : les 4 cases tiennent toujours dans la hauteur disponible */
+function fit(){const Z=$q('mfZ'),B=Z.querySelector('.mfBody'),tb=$q('tb');if(!Z.offsetParent)return;
+ const tbH=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0;
+ const top=Z.getBoundingClientRect().top+scrollY,avail=innerHeight-tbH-top-8;
+ let z=1;B.style.zoom=1;let h=Z.getBoundingClientRect().height;
+ for(let n=0;n<5&&h>avail+2&&z>.45;n++){z=Math.max(.45,z*avail/h);B.style.zoom=z;h=Z.getBoundingClientRect().height}
+ B.style.zoom=z<1?String(z):''}
+let fitKey='';
 /* ---------- boucle d'animation ---------- */
 function loop(){
  requestAnimationFrame(loop);
  if(!root.offsetParent)return;
  const s=sig();if(s!==lastSig){lastSig=s;render()}
+ const fk=innerWidth+'x'+innerHeight+'|'+bpt+'|'+(mpn>0)+'|'+$q('tb').offsetHeight+'|'+scrollY*0;if(fk!==fitKey){fitKey=fk;fit();setTimeout(fit,250)}
  if(!playing){prevL=-9;return}
  const b=(ac.currentTime-st)*bpm/60,q=4/mY,bar=bpt*q,pos=(((b%bar)+bar)%bar)/bar;
  const nd=$q('mfNeedle');if(nd){const a=pos*2*Math.PI-Math.PI/2;nd.setAttribute('x2',120+cirR1*Math.cos(a));nd.setAttribute('y2',120+cirR1*Math.sin(a));nd.setAttribute('opacity',1)}
