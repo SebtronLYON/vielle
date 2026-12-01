@@ -14572,12 +14572,12 @@ window.vTap=function(n,g){var a=ac.createAnalyser();a.fftSize=512;g.connect(a);a
 /* bouton de zone */
 var zc=document.createElement("div");zc.className="zc";zc.innerHTML='<button class="zb s0" data-z="X" role="tab" aria-selected="false" title="Mixage — table de mixage des 4 zones"><i class="zf" style="height:0"></i><i class="zq"></i><b><span class="zi zis" style="--zb:var(--zc-X)">'+ICO+'</span></b><small></small></button><div class="zr"><span class="zxl">MIXAGE</span></div>';
 $("zbs").appendChild(zc);
-var xb=zc.querySelector(".zb");xb.style.setProperty("--zc","var(--zc-X)");
+zc.style.order=9;var xb=zc.querySelector(".zb");xb.style.setProperty("--zc","var(--zc-X)");
 xb.addEventListener("click",function(){window.zOpen("X")});
 /* section */
 var host=document.createElement("div");host.innerHTML='<section id="X" hidden style="grid-column:1/-1" aria-label="Mixage"><h1><span class="hl"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3v18M12 3v18M18 3v18"/><circle cx="6" cy="15" r="2.4" fill="currentColor"/><circle cx="12" cy="8" r="2.4" fill="currentColor"/><circle cx="18" cy="13" r="2.4" fill="currentColor"/></svg></span><span class="ttl"><b>Mixage</b><small>table de mixage des 4 zones</small></span></span><button type="button" id="xrs" title="Remet volumes, panoramiques, muets et solos à zéro">⟲ Tout remettre</button></h1><div class="xmix" id="xmix"></div></section>';
 $("cols").appendChild(host.firstElementChild);
-var S=$("X"),mx=$("xmix");
+var S=$("X"),mx=$("xmix");S.style.order=9;
 function strip(n){var m=n==="MS",nm=m?"Master":NM[n],ic=m?ICO:(document.querySelector('.zb[data-z="'+n+'"] .zi')||{innerHTML:ICO}).innerHTML;
  var d=document.createElement("div");d.className="xs"+(m?" xm":"");d.style.setProperty("--c",m?"var(--fg)":"var(--zc-"+n+")");
  d.innerHTML='<div class="xn">'+ic+'<span>'+nm+'</span></div>'+(m?'<div class="xpan"><small>&nbsp;</small><span style="height:18px"></span></div>':'<div class="xpan"><input type="range" min="-100" max="100" step="5" aria-label="Panoramique '+nm+'"><small>C</small></div>')+'<div class="xfw"><div class="xmt"><i></i></div><div class="xfd" role="slider" tabindex="0" aria-label="Volume '+nm+'" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div></div><div class="xv">0%</div><div class="xms">'+(m?'':'<button class="zms" data-mu="'+n+'" title="Mute">M</button><button class="zms" data-so="'+n+'" title="Solo">S</button>')+'</div>';
