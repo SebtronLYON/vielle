@@ -1725,7 +1725,7 @@ window.vWrap=function(n){window.vPass=(window.vPass||0)+n;var tg=Math.round(ref)
 var eb=document.createElement("span");eb.id="tbe";eb.hidden=true;$("tbl2").parentNode.insertBefore(eb,$("tbl2"));
 function ebUp(){var on=echo&&$("lpo").checked&&playing;eb.hidden=!on;if(on){var l=(window.vPass||0)%2===1;eb.textContent=l?"À toi !":"Écoute";eb.className=l?"you":""}}
 setInterval(ebUp,150);
-window.vK={total:total,bar:bar,goBar:goBar,goBeat:goBeat,pb:pb,setL:setL,curBar:curBar,curPart:curPart,loopBars:loopBars,fire:fire,tbUp:tbUp,setKtr:setKtr,setLmode:function(m){lmode=m},kt:function(){return ktr},FRn:function(){return FR}};
+window.vK={total:total,bar:bar,goBar:goBar,goBeat:goBeat,pb:pb,setL:setL,curBar:curBar,curPart:curPart,loopBars:loopBars,fire:fire,tbUp:tbUp,setKtr:setKtr,setLmode:function(m){lmode=m},realPlay:function(){realPlay()},pauseNow:function(){pauseNow()},ciCancel:function(){if(counting)ciCancel()},setPaused:function(v){paused=v},kt:function(){return ktr},FRn:function(){return FR}};
 
 /* ===== lot 4 : tonalité, tempo, parties, accessibilité, enregistrer ===== */
 var KP=[[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17]],keyC={k:null,v:null};
@@ -14566,8 +14566,9 @@ setInterval(upd,150);upd();
 var $=function(i){return document.getElementById(i)};
 var NM={M:"Métronome",L:"Clavier",R:"Chien",D:"Bourdons"},ZN=["M","L","R","D"];
 var ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 3v18M12 3v18M18 3v18"/><circle cx="6" cy="15" r="2.4" fill="currentColor"/><circle cx="12" cy="8" r="2.4" fill="currentColor"/><circle cx="18" cy="13" r="2.4" fill="currentColor"/></svg>';
-var mv=100;try{var s=localStorage.getItem("vmv");if(s!==null)mv=Math.max(0,Math.min(100,+s))}catch(e){}
-window.vMst=function(){if(!ac._m){var m=ac.createGain();m.gain.value=mv/100;m.connect(ac.destination);ac._m=m;var a=ac.createAnalyser();a.fftSize=512;m.connect(a);ac._ma=a}return ac._m};
+var mv=100,forced=false;try{var s=localStorage.getItem("vmv");if(s!==null)mv=Math.max(0,Math.min(100,+s))}catch(e){}
+window.vMuteAll=function(f){forced=!!f;if(ac&&ac._m)ac._m.gain.setTargetAtTime(forced?0:mv/100,ac.currentTime,.02)};
+window.vMst=function(){if(!ac._m){var m=ac.createGain();m.gain.value=forced?0:mv/100;m.connect(ac.destination);ac._m=m;var a=ac.createAnalyser();a.fftSize=512;m.connect(a);ac._ma=a}return ac._m};
 window.vTap=function(n,g){var a=ac.createAnalyser();a.fftSize=512;g.connect(a);ac._an=ac._an||{};ac._an[n]=a};
 /* bouton de zone */
 var zc=document.createElement("div");zc.className="zc";zc.innerHTML='<button class="zb s0" data-z="X" role="tab" aria-selected="false" title="Mixage — table de mixage des 4 zones"><i class="zf" style="height:0"></i><i class="zq"></i><b><span class="zi zis" style="--zb:var(--zc-X)">'+ICO+'</span></b><small></small></button><div class="zr"><span class="zxl">MIXAGE</span></div>';
@@ -14585,7 +14586,7 @@ function strip(n){var m=n==="MS",nm=m?"Master":NM[n],ic=m?ICO:(document.querySel
 var R={};
 ZN.concat(["MS"]).forEach(function(n){var d=strip(n),r={d:d,fd:d.querySelector(".xfd"),fi:d.querySelector(".xfd i"),th:d.querySelector(".xfd b"),mt:d.querySelector(".xmt i"),v:d.querySelector(".xv"),pn:d.querySelector(".xpan input"),pl:d.querySelector(".xpan small"),pk:0};R[n]=r;
  function get(){return n==="MS"?mv:+$("zv"+n).value}
- function set(v){v=Math.round(Math.max(0,Math.min(100,v)));if(n==="MS"){mv=v;if(ac&&ac._m)ac._m.gain.setTargetAtTime(v/100,ac.currentTime,.02);try{localStorage.setItem("vmv",String(v))}catch(e){}}else{var e=$("zv"+n);e.value=v;if(e.oninput)e.oninput();window.zfill&&window.zfill()}draw(r,v)}
+ function set(v){v=Math.round(Math.max(0,Math.min(100,v)));if(n==="MS"){mv=v;if(ac&&ac._m)ac._m.gain.setTargetAtTime(forced?0:v/100,ac.currentTime,.02);try{localStorage.setItem("vmv",String(v))}catch(e){}}else{var e=$("zv"+n);e.value=v;if(e.oninput)e.oninput();window.zfill&&window.zfill()}draw(r,v)}
  r.get=get;r.set=set;
  function y2v(y){var b=r.fd.getBoundingClientRect(),h=b.height-12;return(b.bottom-6-y)/h*100}
  var drag=false;
@@ -14649,7 +14650,8 @@ var IC={
  help:S('<circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8M12 17.2v.1"/>'),
  fs:S('<path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/>'),
  zoom:S('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/>'),
- info:S('<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.1"/>')
+ info:S('<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.1"/>'),
+ sync:S('<path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8M18.5 2v4h-4M5.5 22v-4h4"/>')
 };
 function zi(n){var e=document.querySelector('.zb[data-z="'+n+'"] .zi');return e?e.innerHTML:IC.play}
 var H=null;
@@ -14669,6 +14671,7 @@ function defs(){var rp=split(lbl("#hrp","Suivre reprises, D.S. et Coda : oui")),
  {g:"Entraînement",ic:IC.loop,t:"Loop / Entraînement",s:"boucle, tempo qui monte, écoute puis joue",c:"#FF5FAE",a:function(){hmp("lp")}},
  {g:"Entraînement",ic:IC.ci,t:"Précompte de 4 temps",s:ci[1]||"",c:"#FFD23F",a:function(){hmp("ci")},keep:true,tg:true,on:/oui/i.test(ci[1])},
  {g:"Entraînement",ic:IC.rep,t:"Suivre reprises, D.S. et Coda",s:rp[1]||"",c:"var(--zc-L)",a:function(){var b=$("hrp");if(b)b.click()},keep:true,tg:true,on:/oui/i.test(rp[1])},
+ {g:"Synchro vidéo",ic:IC.sync,t:"Suivre Logic (MIDI)",s:(window.vSync&&window.vSync.label&&window.vSync.label())||"image synchronisée sur Logic Pro",c:"#FFD23F",a:function(){window.vSync&&window.vSync.open()}},
  {g:"Affichage",ic:IC.acc,t:"Accessibilité",s:"mode accessibilité : "+(ac[1]||"non"),c:"#6EC6FF",a:function(){hmp("acc")},keep:true,tg:true,on:/oui/i.test(ac[1])},
  {g:"Affichage",ic:IC.help,t:"Mode aide",s:"bulles d’aide : "+(hl[1]||"non"),c:"#6EC6FF",a:function(){hmp("help")},keep:true,tg:true,on:/oui/i.test(hl[1])},
  {g:"Affichage",ic:IC.fs,t:"Plein écran",s:"",c:"#6EC6FF",a:function(){hmp("fs")}},
@@ -14693,6 +14696,88 @@ mbtn.onclick=function(e){e.stopPropagation();M.hidden?open():close()};
 $("vmx").onclick=close;$("vmfs").onclick=function(){hmp("fs")};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!M.hidden){e.stopPropagation();close()}},true);
 window.vMenu={open:open,close:close};
+})();
+</script>
+<style id="vsycss">
+#vsy{position:fixed;left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(94vw,540px);max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:10px;z-index:75;padding:16px;border-radius:20px;border:2px solid #FFD23F;background:var(--card);color:var(--fg)}
+#vsy[hidden]{display:none}#vsy h3{margin:0;font-size:19px}
+#vsyb2{position:fixed;inset:0;z-index:74;background:#0008}#vsyb2[hidden]{display:none}
+#vsy label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:700}
+#vsy label.vsc{flex-direction:row;align-items:center;gap:8px;color:var(--fg);font-weight:600;font-size:14px}
+#vsy select,#vsy input[type=number]{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--bd);border-radius:12px;padding:9px 10px;min-height:42px}
+#vsy .vsr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#vsy .vsyt{font:inherit;font-weight:800;font-size:16px;min-height:50px;border-radius:16px;border:3px solid #FFD23F;background:color-mix(in srgb,#FFD23F 14%,var(--card));color:var(--fg);cursor:pointer}
+#vsy .vsyt.on{background:#FFD23F;color:#241c00}
+#vsy .vsi{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--fg) 8%,transparent);font-size:13.5px;line-height:1.45;min-height:3em}
+#vsy details{font-size:13px;line-height:1.5}#vsy summary{cursor:pointer;font-weight:700}
+#vsy .vsx{align-self:flex-end;font:inherit;border:2px solid var(--bd);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 16px;font-weight:700;cursor:pointer}
+#vsybg{font:inherit;font-weight:800;height:38px;min-width:38px;padding:0 12px;border-radius:19px;border:2px solid #FFD23F;background:#FFD23F22;color:#FFD23F;cursor:pointer;display:none;align-items:center;gap:6px}
+#vsybg.on{display:inline-flex}#vsybg i{width:10px;height:10px;border-radius:50%;background:#FFD23F;display:block}#vsybg.rx i{background:#62D98F;box-shadow:0 0 6px #62D98F}
+@media(max-width:560px){#vsybg span{display:none}#vsybg{padding:0 10px}}
+</style>
+<script id="vsyjs">
+(function(){
+var K=window.vK;if(!K)return;
+var $=function(i){return document.getElementById(i)};
+var C={on:false,port:"",src:"auto",mute:true,off:0,lat:0};
+try{var q=JSON.parse(localStorage.getItem("vsy")||"{}");for(var k in q)if(k in C&&k!=="on")C[k]=q[k]}catch(e){}
+function save(){try{localStorage.setItem("vsy",JSON.stringify(C))}catch(e){}}
+/* état reçu */
+var A={base:0,ticks:0,run:false,lastTick:0,iv:[],bpm:0,seenClk:0,seenMtc:0,mtcT:0,mtcAt:0,qf:[0,0,0,0,0,0,0,0],fps:25,n:0,last:"",starting:false};
+function now(){return performance.now()}
+function onMsg(d,ts){var t=ts||now(),s=d[0];if(s===undefined)return;A.n++;
+ if(s===0xF8){A.seenClk=t;if(A.lastTick){var iv=t-A.lastTick;if(iv>2&&iv<200){A.iv.push(iv);if(A.iv.length>48)A.iv.shift();var m=0;A.iv.forEach(function(x){m+=x});m/=A.iv.length;A.bpm=60000/(m*24)}}A.lastTick=t;if(A.run)A.ticks++;return}
+ if(s===0xFA){A.base=0;A.ticks=0;A.run=true;A.lastTick=t;A.seenClk=t;A.last="Start";return}
+ if(s===0xFB){A.run=true;A.lastTick=t;A.seenClk=t;A.last="Continue";return}
+ if(s===0xFC){if(A.run){A.base+=A.ticks/24;A.ticks=0}A.run=false;A.last="Stop";return}
+ if(s===0xF2){A.base=((d[1]&127)|((d[2]&127)<<7))/4;A.ticks=0;A.seenClk=t;A.last="Position "+A.base.toFixed(2)+" temps";return}
+ if(s===0xF1){A.seenMtc=t;var v=d[1],pc=v>>4,x=v&15;A.qf[pc]=x;if(pc===7){var ff=A.qf[0]|(A.qf[1]<<4),ss=A.qf[2]|(A.qf[3]<<4),mm=A.qf[4]|(A.qf[5]<<4),hh=A.qf[6]|((A.qf[7]&1)<<4),rt=(A.qf[7]>>1)&3;A.fps=[24,25,29.97,30][rt];A.mtcT=hh*3600+mm*60+ss+(ff+2)/A.fps;A.mtcAt=t;A.last="MTC "+hh+":"+("0"+mm).slice(-2)+":"+("0"+ss).slice(-2)+"."+("0"+ff).slice(-2)}return}
+}
+function src(){var t=now(),c=t-A.seenClk<600&&A.seenClk>0,m=t-A.seenMtc<600&&A.seenMtc>0;if(C.src==="clk")return c?"clk":null;if(C.src==="mtc")return m?"mtc":null;return c?"clk":(m?"mtc":null)}
+function running(s){var t=now();if(s==="clk")return A.run;if(s==="mtc")return t-A.mtcAt<170;return false}
+function pos(s){var t=now(),b;if(s==="clk"){var iv=A.iv.length?A.iv[A.iv.length-1]:20,f=Math.min(1,(t-A.lastTick)/Math.max(5,iv));b=A.base+(A.ticks+f)/24}else{b=(A.mtcT+(t-A.mtcAt)/1000)*bpm/60}
+ return b-C.off+C.lat/60000*bpm}
+async function begin(tg){if(A.starting)return;A.starting=true;try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();window.vPass=0;K.ciCancel();K.setPaused(false);K.goBeat(tg);if(!playing)K.realPlay();K.tbUp()}catch(e){}A.starting=false}
+function follow(){if(!C.on)return;var s=src(),run=s&&running(s);
+ if(run){var tg=pos(s);if(tg<0)return;
+  if(s==="clk"&&A.bpm>20&&A.bpm<400){var nb=Math.round(A.bpm*10)/10;if(Math.abs(nb-bpm)>.4&&typeof setBpm==="function"){var b0=bpm;setBpm(nb)}}
+  if(!playing){begin(tg)}else{var cur=(ac.currentTime-st)*bpm/60,tol=C.mute?.04:.3;if(Math.abs(tg-cur)>tol)K.goBeat(tg)}}
+ else if(playing&&s&&!A.starting){K.pauseNow()}
+}
+setInterval(follow,30);
+/* MIDI */
+var acc=null,ins=[];
+function bind(){if(!acc)return;ins=[];acc.inputs.forEach(function(i){ins.push(i);i.onmidimessage=function(e){if(!C.on)return;if(C.port&&i.id!==C.port)return;onMsg(e.data,e.timeStamp)}});fillPorts()}
+async function connect(){if(!navigator.requestMIDIAccess){setInfo("Ce navigateur ne gère pas le MIDI web. Utilise Chrome ou Edge sur Mac.");return false}
+ try{acc=await navigator.requestMIDIAccess({sysex:false});acc.onstatechange=bind;bind();return true}catch(e){setInfo("Accès MIDI refusé : autorise-le dans le navigateur (cadenas de la barre d’adresse), puis réessaie.");return false}}
+function fillPorts(){var s=$("vsyP");if(!s)return;var h='<option value="">Toutes les entrées</option>';ins.forEach(function(i){h+='<option value="'+i.id+'">'+String(i.name||i.id).replace(/</g,"&lt;")+'</option>'});s.innerHTML=h;s.value=C.port;if(s.value!==C.port){s.value=""}}
+/* interface */
+var bd=document.createElement("div");bd.id="vsyb2";bd.hidden=true;document.body.appendChild(bd);
+var P=document.createElement("div");P.id="vsy";P.hidden=true;P.setAttribute("role","dialog");P.setAttribute("aria-label","Suivre Logic (MIDI)");
+P.innerHTML='<h3>Suivre Logic (MIDI)</h3><button type="button" class="vsyt" id="vsyOn"></button><label>Entrée MIDI<select id="vsyP"></select></label><label>Source de synchro<select id="vsyS"><option value="auto">Automatique</option><option value="clk">Horloge MIDI + position (tempo qui change)</option><option value="mtc">Timecode MTC (tempo fixe, = tempo de l’app)</option></select></label><label class="vsc"><input type="checkbox" id="vsyM"> Couper le son de l’app (on garde l’audio de Logic)</label><div class="vsr"><label>Décalage de départ (temps)<input type="number" id="vsyO" step="0.5"></label><label>Décalage image (ms)<input type="number" id="vsyL" step="10"></label></div><p class="vsi" id="vsyI"></p><details><summary>Comment régler Logic et le Mac</summary><ol><li>Mac : ouvre « Configuration audio et MIDI », menu Fenêtre › Afficher le studio MIDI, double-clique « Driver IAC » et coche « Le périphérique est en ligne ».</li><li>Logic : dans les réglages du projet › Synchronisation › MIDI, active l’envoi de l’<b>horloge MIDI</b> (avec position) et/ou du <b>timecode MTC</b>, vers le Driver IAC. Les intitulés varient selon la version.</li><li>Ici : active le suivi et choisis l’entrée « Driver IAC ». Lance la lecture dans Logic : l’app se place et suit.</li><li>Si l’image est en avance ou en retard, joue sur « Décalage de départ » (en temps) ou « Décalage image » (en ms).</li></ol><p>Tempo qui change : choisis « Horloge MIDI + position ». Avec le timecode, le tempo de l’app doit rester égal à celui de Logic.</p></details><button type="button" class="vsx" id="vsyX">Fermer</button>';
+document.body.appendChild(P);
+var badge=document.createElement("button");badge.type="button";badge.id="vsybg";badge.innerHTML='<i></i><span>LOGIC</span>';badge.title="Suivi de Logic Pro (MIDI)";
+var hr=document.querySelector("#hb .hbr");if(hr)hr.insertBefore(badge,hr.firstChild);
+function setInfo(s){var e=$("vsyI");if(e)e.textContent=s}
+function barTxt(b){var bb=bpt*4/mY,m=Math.floor(Math.max(0,b)/bb+1e-6)+1,k=Math.floor((Math.max(0,b)%bb)/(4/mY))+1;return"mesure "+m+", temps "+k}
+function refresh(){var on=C.on;$("vsyOn").textContent=on?"Suivi activé — toucher pour arrêter":"Activer le suivi";$("vsyOn").classList.toggle("on",on);$("vsyS").value=C.src;$("vsyM").checked=C.mute;if(document.activeElement!==$("vsyO"))$("vsyO").value=C.off;if(document.activeElement!==$("vsyL"))$("vsyL").value=C.lat;
+ badge.classList.toggle("on",on);var s=on?src():null;badge.classList.toggle("rx",!!s);
+ if(!on){setInfo("Suivi arrêté. Active-le, puis lance la lecture dans Logic.");return}
+ if(!navigator.requestMIDIAccess){return}
+ if(!ins.length){setInfo("Aucune entrée MIDI détectée. Vérifie que le Driver IAC est en ligne (voir « Comment régler Logic »).");return}
+ if(!s){setInfo(A.n?"Rien de récent reçu. Lance la lecture dans Logic (dernier message : "+(A.last||"—")+").":"En attente de Logic… Aucun message reçu. Vérifie l’envoi d’horloge MIDI ou de MTC vers le Driver IAC.");return}
+ setInfo((s==="clk"?"Horloge MIDI reçue"+(A.bpm?" · "+A.bpm.toFixed(1)+" BPM":""):"Timecode MTC reçu ("+A.fps+" i/s)")+" · "+(running(s)?"Logic joue":"Logic à l’arrêt")+" · "+barTxt(pos(s)+C.off)+(C.mute?" · son de l’app coupé":""))}
+setInterval(function(){if(!P.hidden||C.on)refresh()},250);
+function setOn(v){C.on=!!v;window.vMuteAll&&window.vMuteAll(C.on&&C.mute);if(!C.on&&playing&&A.seenClk+A.seenMtc>0){}save();refresh()}
+$("vsyOn").onclick=async function(){if(!C.on){var ok=await connect();if(!ok&&!navigator.requestMIDIAccess)return;setOn(true)}else setOn(false)};
+$("vsyP").onchange=function(){C.port=$("vsyP").value;save()};
+$("vsyS").onchange=function(){C.src=$("vsyS").value;save()};
+$("vsyM").onchange=function(){C.mute=$("vsyM").checked;window.vMuteAll&&window.vMuteAll(C.on&&C.mute);save()};
+$("vsyO").onchange=function(){C.off=+$("vsyO").value||0;save()};$("vsyL").onchange=function(){C.lat=+$("vsyL").value||0;save()};
+function open(){P.hidden=false;bd.hidden=false;fillPorts();refresh();if(!acc&&navigator.requestMIDIAccess&&C.on)connect()}
+function close(){P.hidden=true;bd.hidden=true}
+bd.onclick=close;$("vsyX").onclick=close;badge.onclick=open;document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!P.hidden){e.stopPropagation();close()}},true);
+window.vSync={open:open,close:close,feed:onMsg,cfg:C,setOn:setOn,label:function(){return C.on?"suivi activé":"image synchronisée sur Logic Pro"},state:function(){return {A:A,src:src(),playing:playing,bpm:bpm}}};
 })();
 </script>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
