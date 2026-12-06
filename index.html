@@ -679,7 +679,7 @@ function lin(b,run){const cv=$("l"),ps=P.map((p,k)=>[p,k]).filter(([p])=>p.on),W
  const[x,W]=fit(cv),fg=col("--fg"),bd=col("--bd"),mu=col("--mut");lpd=[];let y0=0;
  ps.forEach(([p,k],pi)=>{const{h,T,N,ph,p2}=g[pi],cn=k?"#1d6f66":col("--pn"),ca=k?"#35b5a6":col("--pa"),D=p.D,Z=ZT==null?null:Math.min(ZT,T-1),i0=Z==null?0:Z*D,Nv=Z==null?N:D,pw=Z==null?(W-x0-6-(T-1)*tg)/N:(W-x0-6)/D,PX=i=>Z==null?x0+i*pw+Math.floor(i/D)*tg:x0+(i-i0)*pw,Y=y0+24,Y2=Y+ph+6;
   x.textBaseline="alphabetic";x.textAlign="left";
-  for(let t=(Z==null?0:Z);t<(Z==null?T:Z+1);t++){const zm=Z==null&&(T>1||p.man),tx=(T>1?"tour "+(t+1):"1 tour")+" "+cpTag(p,t)+(ps.length>1?" · "+"AB"[k]:"")+(zm?"  ⤢":"");x.font="700 15px system-ui";x.fillStyle=zm?fg:mu;x.fillText(tx,PX(t*D),y0+17);if(zm)lpd.push([k,t,PX(t*D),y0,Math.max(60,D*pw-3),19,3])}
+  for(let t=(Z==null?0:Z);t<(Z==null?T:Z+1);t++){const zm=Z==null&&(T>1||p.man),tx=(T>1?"tour "+(t+1):"1 tour")+" "+cpTag(p,t)+(ps.length>1?" · "+"AB"[k]:"")+(zm?"  ✎":"");x.font="700 15px system-ui";if(zm){const tw=x.measureText(tx).width;x.save();x.beginPath();x.roundRect(PX(t*D)-6,y0+-1,tw+14,23,11);x.fillStyle="rgba(255,95,174,.16)";x.fill();x.strokeStyle="#FF5FAE";x.lineWidth=1.5;x.stroke();x.restore()}x.fillStyle=zm?fg:mu;x.fillText(tx,PX(t*D),y0+17);if(zm)lpd.push([k,t,PX(t*D),y0,Math.max(60,D*pw-3),19,3])}
   {const q=4/mY,nb=Math.ceil(T*tb/q-1e-9),ys=Y2+p2+18;x.font="9px system-ui";x.fillStyle=mu;x.textAlign="left";x.textBaseline="middle";x.fillText("click",4,ys+8);x.fillText("pattern",4,Y+ph/2);x.fillText("durée",4,Y2+p2/2);
    for(let kk=0;kk<nb;kk++){let u0=kk*q/tb*D,u1=Math.min((kk+1)*q/tb*D,N);if(u0>=N)break;if(Z!=null){if(u1<=i0||u0>=i0+Nv)continue;u0=Math.max(u0,i0);u1=Math.min(u1,i0+Nv)}const xa=PX(u0),w=Math.max(6,(u1-u0)*pw-3),v=mb(kk%bpt);rr(x,xa,ys,w,16,4);x.fillStyle=v==2?"#8b5cf6":v==1?"#2563eb":"#222";x.fill();if(run&&Math.floor(b%(T*tb)/q+1e-9)==kk){x.strokeStyle=fg;x.lineWidth=1.5;x.stroke()}if(w>=12){x.fillStyle="#fff";x.font="700 10px system-ui";x.textAlign="center";x.fillText(String(kk%bpt+1),xa+w/2,ys+8.5);x.textAlign="left"}}}
   const hitAt={};for(let t=0;t<T;t++)hiT(p,t).forEach((s,j)=>{hitAt[t*D+s]=[t,j,s]});
@@ -1270,7 +1270,11 @@ function drawDev(b,run){devPd=[];const cv=$('dev'),ps=P.map((p,k)=>[p,k]).filter
    hs.forEach((s,j)=>{const cc=FGd?(FGd.dbl&&j%2?FGd.c2:FGd.c):c,acc=isAcc(p,t,j,s),[X,Y]=pt(R,s),Lq=Math.min(lens(p,t,j,s),D);if(Lq>0){const Lv=Lq>=1?Lq-.22:Lq*.8;x.save();x.strokeStyle=cc;x.shadowColor=cc;x.shadowBlur=10;x.globalAlpha=.3;x.lineWidth=8;x.lineCap='round';x.beginPath();x.arc(cx,cy,R,A(s),A(s+Lv));x.stroke();x.shadowBlur=0;x.globalAlpha=.6;x.lineWidth=3;x.stroke();x.restore()}x.fillStyle=cc;x.beginPath();x.arc(X,Y,acc?7:4.5,0,7);x.fill();if(acc){x.strokeStyle=fg;x.lineWidth=2;x.beginPath();x.arc(X,Y,10,0,7);x.stroke()}});
    x.textAlign='center';x.textBaseline='middle';x.font='10px system-ui';
    for(let i=0;i<D;i+=St(p,t)){const l=lab(p,i,t),[X,Y]=pt(R+24,i);x.fillStyle=HT(p,t)[i]?fg:mu;l.forEach((q,n)=>x.fillText(q,X,Y+(n-(l.length-1)/2)*11))}
-   if(on){x.strokeStyle=fg;x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(...pt(R+8,ph*D));x.stroke()}
+   if(on){const pw2=wWarp(p,t,ph),a=-Math.PI/2+2*Math.PI*pw2;
+    if(x.createConicGradient){const g=x.createConicGradient(a-1.3,cx,cy),s2=1.3/(2*Math.PI);g.addColorStop(0,"rgba(255,210,63,0)");g.addColorStop(s2,"rgba(255,210,63,.45)");g.addColorStop(Math.min(s2+.001,1),"rgba(255,210,63,0)");x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R+8,a-1.3,a);x.closePath();x.fillStyle=g;x.fill()}
+    x.strokeStyle=fg;x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(...pt(R+8,pw2*D));x.stroke();
+    let jj=0;for(let q=0;q<h;q++)if(hs[q]<=pw2*D+1e-6)jj=q;
+    if(h){const lbn=String(nmz(p,jj,hs[jj],t)),dd2=(((pw2-hs[jj]/D)%1+1)%1)*D,fl=Math.max(0,1-dd2/1.2);x.save();x.textAlign="center";x.textBaseline="middle";x.font="800 "+Math.max(12,Math.round(R*(.62+.25*fl)))+"px system-ui";x.globalAlpha=.6+.4*fl;x.fillStyle=isAcc(p,t,jj,hs[jj])?c:fg;x.shadowColor=c;x.shadowBlur=fl>0?14*fl:0;x.fillText(lbn,cx,cy);x.restore()}}
    }
   y0+=L.r*L.s})}
 const JR=[1,16/15,9/8,6/5,5/4,4/3,45/32,3/2,8/5,5/3,9/5,15/8],dron={},dsel={};
@@ -2614,7 +2618,7 @@ function upd(){var T=K.total(),cb=K.curBar(),l=L(),k=K.kt(),pr=K.pb(),ci=K.curPa
   var me=$("kMes");me.querySelector("b").textContent=(T?cb:"—")+" / "+(T||"—");me.querySelector("small").textContent=l?(l[0]===l[1]?"BOUCLE "+l[0]:"BOUCLE "+l[0]+"–"+l[1]):"MESURE";me.classList.toggle("loop",!!l);pp.classList.toggle("loop",!!(l&&ci>=0&&pr[ci]&&l[0]===pr[ci].a&&l[1]===pr[ci].b));
   if(!go.hidden){var lo=drag&&!rel?[Math.min(drag.s,drag.e),Math.max(drag.s,drag.e)]:null;if(!lo&&pdrag){var q1=pr[Math.min(pdrag.s,pdrag.e)],q2=pr[Math.max(pdrag.s,pdrag.e)];if(q1&&q2)lo=[q1.a,q2.b]}
    go.querySelectorAll(".kgc").forEach(function(c){var n=+c.dataset.c;c.classList.toggle("cur",n===cb);c.classList.toggle("inL",!!(l&&n>=l[0]&&n<=l[1]));c.classList.toggle("pend",!!(pend&&n>=pend.a&&n<=pend.b));c.classList.toggle("sel",!!(lo&&n>=lo[0]&&n<=lo[1])||relS===n)});
-   go.querySelectorAll("[data-pl]").forEach(function(b){var x=pr[+b.dataset.pl];b.classList.toggle("on",!!(l&&x&&l[0]===x.a&&l[1]===x.b))});go.querySelectorAll(".kgr").forEach(function(r,i){var a2=pdrag?Math.min(pdrag.s,pdrag.e):1e9,b2=pdrag?Math.max(pdrag.s,pdrag.e):-1;r.classList.toggle("sel",i>=a2&&i<=b2)});
+   go.querySelectorAll("[data-pl]").forEach(function(b){var x=pr[+b.dataset.pl];b.classList.toggle("on",!!(l&&x&&x.a>=l[0]&&x.b<=l[1]))});go.querySelectorAll(".kgr").forEach(function(r,i){var a2=pdrag?Math.min(pdrag.s,pdrag.e):1e9,b2=pdrag?Math.max(pdrag.s,pdrag.e):-1,x=pr[i];r.classList.toggle("sel",i>=a2&&i<=b2);r.classList.toggle("pend",!!(pend&&x&&x.a>=pend.a&&x.b<=pend.b))});
    $("kgR").classList.toggle("on",rel);var all=l&&l[0]===1&&l[1]>=T;$("kgA").classList.toggle("on",!!all);
    $("kgI").textContent=rel?(relS==null?"Relier : touche l’icône boucle de la première mesure, puis celle de la dernière.":"Maintenant, touche l’icône boucle de la dernière mesure."):pend?"Au prochain tour : mesures "+pend.a+(pend.b>pend.a?" à "+pend.b:"")+".":l?(all?"Boucle sur tout le morceau.":"Boucle : mesure"+(l[1]>l[0]?"s "+l[0]+" à "+l[1]:" "+l[0])+". Glisse sur les icônes (mesures ou parties) pour en choisir plusieurs."):"Pas de boucle. Touche une icône (ou glisse sur plusieurs) pour boucler ; touche un numéro pour y aller."}}}
 setInterval(upd,150);upd();
@@ -17089,5 +17093,20 @@ var n=0,t=setInterval(function(){n++;var m=document.querySelector("#L .vfm");
  else if(n>40)clearInterval(t)},250);
 })();
 </script>
+<style id="vq5css">
+.kgr .kgl{touch-action:none}.kgr{border-radius:12px}.kgr.sel .kgl{background:#FF5FAE88;border-color:#FF5FAE;color:#2a0a18}.kgr.pend .kgl{border:2px dashed #FF5FAE;color:#FF5FAE}
+/* ===== v253b : Chien temps réel ===== */
+.rct{display:flex;align-items:baseline;gap:10px}
+.rct #cvn{margin-left:auto;font-size:13px;font-weight:800;color:var(--fg);text-transform:none;letter-spacing:0;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvw1{position:relative;width:min(100%,340px);margin:0 auto}
+#cvy .cvw1 #w1{width:100%;margin:0}
+.cvc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#cvy .cvc #cvs{font-size:clamp(26px,9vw,40px);padding:0 12px!important;line-height:1;text-shadow:0 0 8px #000,0 0 3px #000}
+#cvy #cvr{margin-top:10px}
+</style><script id="vq5js">(function(){var $=function(i){return document.getElementById(i)};
+try{var cvy=$("cvy"),w1=$("w1"),cvs=$("cvs"),cvn=$("cvn"),rc1=$("rc1");if(cvy&&w1&&cvs){var wr=document.createElement("div");wr.className="cvw1";var cc=document.createElement("div");cc.className="cvc";
+ cvy.insertBefore(wr,w1);wr.appendChild(w1);cc.appendChild(cvs);wr.appendChild(cc);var w2=$("w2");if(w2)cvy.appendChild(w2);var r=$("cvr");if(r)cvy.appendChild(r);
+ var h=rc1&&rc1.querySelector(".rct");if(h&&cvn)h.appendChild(cvn)}}catch(e){try{console.error(e)}catch(_){}}
+})();</script>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body></html>
