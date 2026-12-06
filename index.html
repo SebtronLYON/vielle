@@ -16797,15 +16797,15 @@ function decorate(L){var dm=$("dmo"),N=dm?dm.options.length:0,btns=[].slice.call
 var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function reorg(L,close){var ctx=window.vLibCtx;window.vLibCtx=null;
  [].slice.call(L.querySelectorAll(":scope > .kdf")).forEach(function(h){var sp=h.querySelector("span"),c=h.nextElementSibling;if(!sp||!c)return;var dm=c.dataset.dm==="1";
-  if(!dm)sp.textContent="📁 Projet · "+sp.textContent.replace(/^📁\s*/,"");var o=dm?3:1;h.style.order=o;c.style.order=o});
+  if(!dm)sp.textContent="📁 Projet · "+sp.textContent.replace(/^📁\s*/,"");var o=dm?4:2;h.style.order=o;c.style.order=o});
  var pre=$("pre"),opts=pre?[].slice.call(pre.options).filter(function(o){return o.value!==""}):[];
  if(opts.length){var op=ctx==="R",h=document.createElement("button");h.type="button";h.className="kdf";h.setAttribute("aria-expanded",String(op));h.innerHTML=CHEV+'<span></span><small>'+opts.length+'</small>';h.querySelector("span").textContent="🐾 Banque de coups de poignet";
   var c=document.createElement("div");c.className="kdfc";c.hidden=!op;c.dataset.bq="1";
   opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="kdi";b.dataset.t=o.text;b.innerHTML='<span class="kdt"><span></span></span>';b.querySelector(".kdt span").textContent=o.text;
    b.onclick=function(e){e.stopPropagation();try{close()}catch(x){}try{window.zOpen&&zOpen("R")}catch(x){}setTimeout(function(){pre.value=o.value;pre.dispatchEvent(new Event("change",{bubbles:true}))},150)};c.appendChild(b)});
   h.onclick=function(e){e.stopPropagation();var o=c.hidden;c.hidden=!o;h.setAttribute("aria-expanded",String(o))};
-  var od=op?0:4;h.style.order=od;c.style.order=od;L.appendChild(h);L.appendChild(c);filt(L,h,c)}
- mesFichiers(L,close)}
+  var od=op?0:5;h.style.order=od;c.style.order=od;L.appendChild(h);L.appendChild(c);filt(L,h,c)}
+ mesFichiers(L,close);packs(L,close)}
 function filt(L,h,c){var inp=L.querySelector(".vlb input");if(!inp)return;inp.addEventListener("input",function(){var q=inp.value.trim().toLowerCase(),n=0;[].forEach.call(c.querySelectorAll("button.kdi"),function(b){var ok=!q||b.dataset.t.toLowerCase().indexOf(q)>=0;b.hidden=!ok;if(ok)n++});
   [].forEach.call(c.querySelectorAll(".kdg"),function(g){var x=g.nextElementSibling,any=false;while(x&&!x.classList.contains("kdg")){if(!x.hidden)any=true;x=x.nextElementSibling}g.hidden=!any&&!!q});
   if(q){h.hidden=n===0;c.hidden=n===0;if(n)h.setAttribute("aria-expanded","true")}else{h.hidden=false}})}
@@ -16817,7 +16817,13 @@ function mesFichiers(L,close){var Z=[["M","Métronome","⏱",function(){return t
    b.onclick=function(e){e.stopPropagation();try{close()}catch(x){}try{window.zOpen&&zOpen(z[0])}catch(x){}setTimeout(function(){try{bk.load(r)}catch(x){console.warn(x)}},150)};c.appendChild(b)})});
  h.innerHTML=CHEV+'<span></span><small>'+tot+'</small>';h.querySelector("span").textContent="📂 Mes fichiers (toutes les zones)";
  if(!tot){var em=document.createElement("div");em.className="vlempty";em.style.cssText="padding:8px 12px;font-size:13px;color:var(--mut)";em.textContent="Rien d’enregistré pour l’instant : Fichier → Enregistrer sous… dans une zone.";c.appendChild(em)}
- h.onclick=function(e){e.stopPropagation();var o=c.hidden;c.hidden=!o;h.setAttribute("aria-expanded",String(o))};h.style.order=2;c.style.order=2;L.appendChild(h);L.appendChild(c);filt(L,h,c)}
+ h.onclick=function(e){e.stopPropagation();var o=c.hidden;c.hidden=!o;h.setAttribute("aria-expanded",String(o))};h.style.order=3;c.style.order=3;L.appendChild(h);L.appendChild(c);filt(L,h,c)}
+function packs(L,close){var el=$("vpacks"),A=[];try{A=JSON.parse(el.textContent)}catch(e){}if(!A.length)return;
+ var h=document.createElement("button");h.type="button";h.className="kdf";h.setAttribute("aria-expanded","true");h.innerHTML=CHEV+'<span></span><small>'+A.length+'</small>';h.querySelector("span").textContent="📦 Packs morceaux";
+ var c=document.createElement("div");c.className="kdfc";c.dataset.pk="1";
+ A.forEach(function(k){var b=document.createElement("button");b.type="button";b.className="kdi";b.dataset.t=k.title+" "+(k.note||"")+" pack";b.innerHTML='<span class="kdt"><span></span><small></small></span>';b.querySelector(".kdt span").textContent=k.title;b.querySelector("small").textContent=k.note||"Morceau + réglages";
+  b.onclick=function(e){e.stopPropagation();try{close()}catch(x){}try{window.zOpen&&zOpen("L")}catch(x){}setTimeout(function(){try{window.vPack.importPack(k)}catch(x){console.warn(x)}},150)};c.appendChild(b)});
+ h.onclick=function(e){e.stopPropagation();var o=c.hidden;c.hidden=!o;h.setAttribute("aria-expanded",String(o))};h.style.order=1;c.style.order=1;L.appendChild(h);L.appendChild(c);filt(L,h,c)}
 window.vOpenLib=function(z){window.vFromMenu=Date.now();window.vLibCtx=z==="R"?"R":null;var d=$("kdemo");if(d)d.click()};
 window.vLib=function(L,close){if(origLib)origLib(L,close);try{decorate(L)}catch(e){console.warn("bibliothèque",e)}try{reorg(L,close)}catch(e){console.warn("bibliothèque",e)}};
 if(origLib){window.vLib.byTitle=origLib.byTitle;window.vLib.titles=origLib.titles}
@@ -17315,6 +17321,7 @@ function dec(txt){txt=String(txt||"").trim();if(!txt)throw new Error("vide");var
 function toast(t){var e=$("vtoast");if(!e){e=document.createElement("div");e.id="vtoast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(function(){e.hidden=true},3200)}
 function apply(o){var c=o.cfg||{};try{zSetCtl(c.c)}catch(e){}try{if(c.rh)rhApply(JSON.parse(c.rh))}catch(e){}try{if(c.m)mApply(c.m)}catch(e){}try{if(c.d)dSet(c.d)}catch(e){}}
 function importPack(o){var done=function(msg){try{window.vSongCfg&&window.vSongCfg.save()}catch(e){}toast(msg)};
+ if(o.lib&&window.vLib&&window.vLib.byTitle&&window.vLib.byTitle(o.lib)){setTimeout(function(){apply(o);done("Pack chargé : « "+(o.title||o.lib)+" »")},600);return}
  if(o.xml){var X=window.vXml,S=X.parse(o.xml,(o.title||"pack")+".xml");X.S=S;X.load(S,false);var k=$("kdn");if(k)k.textContent=o.title||"";setTimeout(function(){apply(o);done("Pack importé : « "+(o.title||"")+" »")},500);return}
  if(o.demo&&window.vRecentOpen&&window.vRecentOpen(o.demo)){setTimeout(function(){apply(o);done("Pack importé : « "+o.demo+" »")},700);return}
  apply(o);done("Réglages importés (le morceau n’était pas dans le pack)")}
@@ -17338,5 +17345,6 @@ var n=0,tt=setInterval(function(){n++;var m=document.querySelector("#L .vfm");
  if(m){clearInterval(tt);if($("vpackit"))return;var b=document.createElement("button");b.id="vpackit";b.className="mbt";b.setAttribute("role","menuitem");b.title="Exporter ou importer le morceau avec ses réglages";b.innerHTML='📦<span class="hw"> Pack morceau…</span>';b.onclick=open;m.appendChild(b)}else if(n>40)clearInterval(tt)},250);
 })();</script>
 <style id="vq11css">.vpk-i{font-size:13px;color:var(--mut);margin:4px 0 10px;line-height:1.4}.vpk-s{min-height:18px;font-size:13px;color:var(--fg);margin:6px 0}.vpk-l{display:block;font-size:12px;color:var(--mut);margin:8px 0}.vpk-l textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:#000;color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:8px;font:12px ui-monospace,monospace}</style>
+<script type="application/json" id="vpacks">[{"id": "ambree-base", "title": "Scottiche Ambrée", "note": "CRIC CRAC · réglages de base (métronome, chien, bourdons)", "lib": "Scottiche Ambrée", "cfg": {"c": {"vmt": false, "mvl": "80", "mci": "", "bon": false, "view": "same", "stn": false, "snt": "7", "soc": "3", "sfi": false, "sht": false, "scs": true, "tbl": "1", "tbr": "1/2", "dvn": "4", "m": "0", "man": true, "ntr": "1", "avl": "60", "vbz": "100", "ckey": "0", "vcr": "100", "vcp": false, "vox": "fr-FR", "voc": "-12", "voxv": "100", "vmd": "rec", "vsx": "f", "vvx": "", "vadv": "100", "lsz": "1", "ined": false, "sst": true, "mes": "0", "lnum": true, "ldec": false, "lsol": false, "ldg": false, "crk": true, "fcol": true, "dvw": true, "dg": ""}, "m": "{\"x\":2,\"y\":4,\"g\":null,\"b\":[],\"n\":[],\"s\":1}", "rh": "{\"P\":[{\"bt\":null,\"D\":4,\"hit\":[true,false,true,false],\"m\":0,\"man\":true,\"tr\":1,\"mh\":[[true,false,true,false]],\"lc\":{},\"ax\":{},\"pn\":{\"0\":\"1\",\"2\":\"3\"},\"nm\":[\"1\",\"3\"],\"lv\":[0,0,0,0],\"on\":true,\"tn\":false,\"fi\":false,\"ht\":false,\"cs\":true,\"nt\":7,\"oc\":3,\"dg\":\"\"},{\"bt\":null,\"D\":4,\"hit\":[true,false,true,false],\"m\":0,\"man\":true,\"tr\":1,\"mh\":[[true,false,true,false]],\"lc\":{},\"ax\":{},\"pn\":{\"0\":\"1\",\"2\":\"3\"},\"nm\":[\"1\",\"3\"],\"lv\":[0,0,0,0],\"on\":false,\"tn\":false,\"fi\":false,\"ht\":false,\"cs\":true,\"nt\":7,\"oc\":3,\"dg\":\"\"}],\"tbl\":\"1\",\"tbr\":\"1/2\",\"M\":{\"x\":2,\"y\":4,\"g\":null}}", "d": "{\"c\":{\"doc\":\"2\",\"dtm\":\"sample\",\"dsr\":\"7\",\"dvl\":\"50\",\"a4\":\"440\",\"dtp\":\"eq\",\"drt\":\"7\"},\"d\":[]}"}}]</script>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body></html>
