@@ -604,6 +604,7 @@ function mkBank(cfg){const K=cfg.key,KF=K+"F";
   const cl=document.createElement("button");cl.className="pb";cl.textContent=mode==="save"?"Annuler":"Fermer";cl.onclick=close;ft.appendChild(cl);m.appendChild(ft)}
  return{open(md){close();mode=md;adding=false;sel=null;path=cur?norm(cur.f).split("/").filter(Boolean):[];try{closePop()}catch(e){}dlg=document.createElement("div");dlg.className="fdb";dlg.innerHTML='<div class="fdm" role="dialog" aria-modal="true"></div>';dlg.addEventListener("pointerdown",e=>{if(e.target===dlg)close()});const esc=e=>{if(e.key==="Escape"){close();document.removeEventListener("keydown",esc)}};document.addEventListener("keydown",esc);document.body.appendChild(dlg);draw()},
   save(){if(cur&&ld(K).some(r=>r.n===cur.n&&norm(r.f)===norm(cur.f))){path=norm(cur.f).split("/").filter(Boolean);put(cur.n)}else this.open("save")},
+  list(){return ld(K)},load(r){cfg.apply(r.s);cur={n:r.n,f:norm(r.f)};cfg.onName&&cfg.onName(r.n)},
   reset(){cur=null}}}
 
 const FR=["Do","Do♯","Ré","Ré♯","Mi","Fa","Fa♯","Sol","Sol♯","La","La♯","Si"],EN=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],NAT=[1,0,1,0,1,1,0,1,0,1,0,1],LV=[0,.4,.75,1],KN=25;
@@ -16794,16 +16795,27 @@ function decorate(L){var dm=$("dmo"),N=dm?dm.options.length:0,btns=[].slice.call
 var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function reorg(L,close){var ctx=window.vLibCtx;window.vLibCtx=null;
  [].slice.call(L.querySelectorAll(":scope > .kdf")).forEach(function(h){var sp=h.querySelector("span"),c=h.nextElementSibling;if(!sp||!c)return;var dm=c.dataset.dm==="1";
-  if(!dm)sp.textContent="📁 Projet · "+sp.textContent.replace(/^📁\s*/,"");var o=dm?2:1;h.style.order=o;c.style.order=o});
+  if(!dm)sp.textContent="📁 Projet · "+sp.textContent.replace(/^📁\s*/,"");var o=dm?3:1;h.style.order=o;c.style.order=o});
  var pre=$("pre"),opts=pre?[].slice.call(pre.options).filter(function(o){return o.value!==""}):[];
  if(opts.length){var op=ctx==="R",h=document.createElement("button");h.type="button";h.className="kdf";h.setAttribute("aria-expanded",String(op));h.innerHTML=CHEV+'<span></span><small>'+opts.length+'</small>';h.querySelector("span").textContent="🐾 Banque de coups de poignet";
   var c=document.createElement("div");c.className="kdfc";c.hidden=!op;c.dataset.bq="1";
   opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="kdi";b.dataset.t=o.text;b.innerHTML='<span class="kdt"><span></span></span>';b.querySelector(".kdt span").textContent=o.text;
    b.onclick=function(e){e.stopPropagation();try{close()}catch(x){}try{window.zOpen&&zOpen("R")}catch(x){}setTimeout(function(){pre.value=o.value;pre.dispatchEvent(new Event("change",{bubbles:true}))},150)};c.appendChild(b)});
   h.onclick=function(e){e.stopPropagation();var o=c.hidden;c.hidden=!o;h.setAttribute("aria-expanded",String(o))};
-  var od=op?0:3;h.style.order=od;c.style.order=od;L.appendChild(h);L.appendChild(c);
-  var inp=L.querySelector(".vlb input");if(inp)inp.addEventListener("input",function(){var q=inp.value.trim().toLowerCase(),n=0;[].forEach.call(c.children,function(b){var ok=!q||b.dataset.t.toLowerCase().indexOf(q)>=0;b.hidden=!ok;if(ok)n++});
-   if(q){h.hidden=n===0;c.hidden=n===0;if(n)h.setAttribute("aria-expanded","true")}else h.hidden=false})}}
+  var od=op?0:4;h.style.order=od;c.style.order=od;L.appendChild(h);L.appendChild(c);filt(L,h,c)}
+ mesFichiers(L,close)}
+function filt(L,h,c){var inp=L.querySelector(".vlb input");if(!inp)return;inp.addEventListener("input",function(){var q=inp.value.trim().toLowerCase(),n=0;[].forEach.call(c.querySelectorAll("button.kdi"),function(b){var ok=!q||b.dataset.t.toLowerCase().indexOf(q)>=0;b.hidden=!ok;if(ok)n++});
+  [].forEach.call(c.querySelectorAll(".kdg"),function(g){var x=g.nextElementSibling,any=false;while(x&&!x.classList.contains("kdg")){if(!x.hidden)any=true;x=x.nextElementSibling}g.hidden=!any&&!!q});
+  if(q){h.hidden=n===0;c.hidden=n===0;if(n)h.setAttribute("aria-expanded","true")}else{h.hidden=false}})}
+function mesFichiers(L,close){var Z=[["M","Métronome","⏱",function(){return typeof mrBank!=="undefined"?mrBank:null}],["L","Clavier","🎹",function(){return typeof lBank!=="undefined"?lBank:null}],["R","Chien","🐾",function(){return typeof rhBank!=="undefined"?rhBank:null}],["D","Bourdons","🐝",function(){return typeof dBank!=="undefined"?dBank:null}]];
+ var h=document.createElement("button");h.type="button";h.className="kdf";h.setAttribute("aria-expanded","false");var c=document.createElement("div");c.className="kdfc";c.hidden=true;c.dataset.mf="1";var tot=0;
+ Z.forEach(function(z){var bk=z[3]();if(!bk||!bk.list)return;var a=[];try{a=bk.list()}catch(e){}if(!a.length)return;
+  var g=document.createElement("div");g.className="kdg";g.textContent=z[2]+" "+z[1];c.appendChild(g);
+  a.forEach(function(r){tot++;var lbl=(r.f?r.f+" / ":"")+r.n,b=document.createElement("button");b.type="button";b.className="kdi";b.dataset.t=z[1]+" "+lbl;b.innerHTML='<span class="kdt"><span></span><small></small></span>';b.querySelector(".kdt span").textContent=lbl;b.querySelector("small").textContent=z[1];
+   b.onclick=function(e){e.stopPropagation();try{close()}catch(x){}try{window.zOpen&&zOpen(z[0])}catch(x){}setTimeout(function(){try{bk.load(r)}catch(x){console.warn(x)}},150)};c.appendChild(b)})});
+ h.innerHTML=CHEV+'<span></span><small>'+tot+'</small>';h.querySelector("span").textContent="📂 Mes fichiers (toutes les zones)";
+ if(!tot){var em=document.createElement("div");em.className="vlempty";em.style.cssText="padding:8px 12px;font-size:13px;color:var(--mut)";em.textContent="Rien d’enregistré pour l’instant : Fichier → Enregistrer sous… dans une zone.";c.appendChild(em)}
+ h.onclick=function(e){e.stopPropagation();var o=c.hidden;c.hidden=!o;h.setAttribute("aria-expanded",String(o))};h.style.order=2;c.style.order=2;L.appendChild(h);L.appendChild(c);filt(L,h,c)}
 window.vOpenLib=function(z){window.vFromMenu=Date.now();window.vLibCtx=z==="R"?"R":null;var d=$("kdemo");if(d)d.click()};
 window.vLib=function(L,close){if(origLib)origLib(L,close);try{decorate(L)}catch(e){console.warn("bibliothèque",e)}try{reorg(L,close)}catch(e){console.warn("bibliothèque",e)}};
 if(origLib){window.vLib.byTitle=origLib.byTitle;window.vLib.titles=origLib.titles}
@@ -17101,13 +17113,13 @@ function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(
 var SEL=["#M","#R","#mwp","#mpp","#cpolyp","#cpset"];
 function ctl(){var c={};SEL.forEach(function(s){[].forEach.call(document.querySelectorAll(s+" input[id],"+s+" select[id]"),function(e){if(e.type==="file"||e.id==="rim")return;c[e.id]=(e.type==="checkbox"||e.type==="radio")?e.checked:e.value})});return c}
 function toast(t){var e=$("vtoast");if(!e){e=document.createElement("div");e.id="vtoast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(function(){e.hidden=true},2600)}
-function snap(){return{t:Date.now(),c:ctl(),m:mSt(),rh:rhState()}}
-function apply(o){try{zSetCtl(o.c);if(o.rh)rhApply(JSON.parse(o.rh));if(o.m)mApply(o.m)}catch(e){try{console.warn("songcfg",e)}catch(_){}}}
+function snap(){var o={t:Date.now(),c:ctl(),m:mSt(),rh:rhState()};try{o.d=dGet()}catch(e){}return o}
+function apply(o){try{zSetCtl(o.c);if(o.rh)rhApply(JSON.parse(o.rh));if(o.m)mApply(o.m);if(o.d)dSet(o.d)}catch(e){try{console.warn("songcfg",e)}catch(_){}}}
 function d(t){var x=new Date(t);return x.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"})+" "+x.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
 var API=window.vSongCfg={
  key:key,has:function(){var k=key();return !!(k&&all()[k])},
- label:function(){var k=key(),o=all()[k];return o?"enregistrés le "+d(o.t)+" · « "+k+" »":"métronome + chien liés à « "+(k||"ce morceau")+" »"},
- save:function(){var k=key();if(!k){toast("Aucun morceau chargé dans Clavier");return false}var a=all();a[k]=snap();if(put(a)){toast("Réglages Métronome + Chien enregistrés pour « "+k+" »");return true}toast("Impossible d’enregistrer dans ce navigateur");return false},
+ label:function(){var k=key(),o=all()[k];return o?"enregistrés le "+d(o.t)+" · « "+k+" »":"métronome + chien + bourdons liés à « "+(k||"ce morceau")+" »"},
+ save:function(){var k=key();if(!k){toast("Aucun morceau chargé dans Clavier");return false}var a=all();a[k]=snap();if(put(a)){toast("Réglages Métronome + Chien + Bourdons enregistrés pour « "+k+" »");return true}toast("Impossible d’enregistrer dans ce navigateur");return false},
  apply:function(){var o=all()[key()];if(o){apply(o);toast("Réglages du morceau appliqués");return true}return false},
  forget:function(){var k=key(),a=all();if(a[k]){delete a[k];put(a);toast("Réglages oubliés pour « "+k+" »")}}
 };
@@ -17116,7 +17128,7 @@ var last=null;setInterval(function(){var k=key();if(!k||k===last)return;var firs
 /* menu Fichier du Clavier */
 var n=0,t=setInterval(function(){n++;var m=document.querySelector("#L .vfm");
  if(m){clearInterval(t);if($("vsgsv"))return;
-  var b=document.createElement("button");b.id="vsgsv";b.className="mbt";b.setAttribute("role","menuitem");b.title="Enregistrer les réglages du Métronome et du Chien pour ce morceau";b.innerHTML='⚙<span class="hw"> Réglages du morceau</span>';
+  var b=document.createElement("button");b.id="vsgsv";b.className="mbt";b.setAttribute("role","menuitem");b.title="Enregistrer les réglages du Métronome, du Chien et des Bourdons pour ce morceau";b.innerHTML='⚙<span class="hw"> Réglages du morceau</span>';
   b.onclick=function(){API.save()};m.appendChild(b)}
  else if(n>40)clearInterval(t)},250);
 })();
@@ -17261,7 +17273,7 @@ d.addEventListener("mousemove",function(e){d.classList.toggle("vlb",!!hit(e))});
 .h1a .hact{align-items:center;flex-shrink:0}.h1a .hmid{flex-shrink:0}
 .h1a .hmid{align-items:center}.h1a .hmid .kw{transform:translateY(4px)}
 .h1a .hmid .zms{width:32px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}
-.kdl .kdf{margin-top:8px}.kdl.vfp .vfh{order:-2}
+.kdl .kdf{margin-top:8px}.kdl .kdg{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding:10px 4px 4px}.kdl .kdg[hidden]{display:none}.kdl.vfp .vfh{order:-2}
 </style>
 <script id="vq9js">(function(){var $=function(i){return document.getElementById(i)},busy=0,sig="",tm=null;
 function uz(){var m=/(\d+)/.exec(($("hzv")||{}).textContent||"100");return(m?+m[1]:100)/100}
