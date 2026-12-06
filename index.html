@@ -438,7 +438,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
           <button class="big mfPm" id="mfPlus" aria-label="Accélérer de 1 (appui long pour défiler)">+</button>
         </div>
         <div class="mfSongT"><span class="mfSongL"><span class="mfSongW">Tempo du morceau</span><span class="mfSongS">Morceau</span> : <b id="mfSongT">100</b></span>
-          <div class="mfPcts" role="group" aria-label="Tempo de travail, en pourcentage du tempo du morceau"><button class="chip" data-p="50">50 %</button><button class="chip" data-p="75">75 %</button><button class="chip" data-p="100">100 %</button><button class="chip" id="mfOrig" title="Tempo et mesure d’origine du morceau">ORIGINAL</button></div></div>
+          <div class="mfPcts" role="group" aria-label="Tempo de travail, en pourcentage du tempo du morceau"><button class="chip" data-p="50">50 %</button><button class="chip" data-p="75">75 %</button><button class="chip" data-p="100">100 %</button><button class="chip" id="mfOrig" aria-label="Tempo d’origine" title="Revenir au tempo d’origine du morceau"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg></button></div></div>
         <div class="mfCircBtns mfCtlBtns"><span class="mfTog mfSplit mfMetSplit"><button class="mfIcoBtn" id="mfMetBtn" aria-pressed="true" aria-label="Click : toucher pour marche ou arrêt, glisser vers le haut ou le bas pour le volume" aria-keyshortcuts="ArrowUp ArrowDown"><i class="vf" aria-hidden="true"></i><span class="vfPct" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.2 2h5.6l4.7 20H4.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 17h12" stroke="currentColor" stroke-width="2"/><path d="M12 17 16.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.3" cy="8.6" r="1.8" fill="currentColor"/></svg><b>Click</b></button><button class="mfGear" id="mfOpenMet" aria-haspopup="dialog" aria-label="Réglages du click : flash, son, volume"><span aria-hidden="true">▾</span></button></span><span class="mfTog mfSplit"><button class="mfIcoBtn" id="mfVoxBtn" aria-pressed="false" aria-label="Voix qui compte : toucher pour marche ou arrêt, glisser vers le haut ou le bas pour le volume" aria-keyshortcuts="ArrowUp ArrowDown"><i class="vf" aria-hidden="true"></i><span class="vfPct" aria-hidden="true"></span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 40v-7c-4-2-7-6-7-12C7 12 13 6 21 6s14 6 14 13l4 8h-4v5c0 2-1 3-3 3h-4v5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 14c2 2 3 4 3 7s-1 5-3 7M44 10c3 3 4 7 4 11s-1 8-4 11" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linecap="round"/></svg><b>Voix</b></button><button class="mfGear" id="mfOpenVox" aria-haspopup="dialog" aria-label="Réglages de la voix"><span aria-hidden="true">▾</span></button></span><span class="mfTog mfSplit"><button class="mfIcoBtn" id="mfPolyBtn" aria-pressed="false" aria-label="Polyrythmie : toucher pour marche ou arrêt et afficher la figure, glisser vers le haut ou le bas pour le volume" aria-keyshortcuts="ArrowUp ArrowDown"><i class="vf" aria-hidden="true"></i><span class="vfPct" aria-hidden="true"></span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="10" fill="none" stroke="var(--pink)" stroke-width="3"/><g fill="currentColor"><circle cx="24" cy="5" r="4"/><circle cx="43" cy="24" r="4"/><circle cx="24" cy="43" r="4"/><circle cx="5" cy="24" r="4"/></g><g fill="var(--pink)"><circle cx="24" cy="14" r="3.2"/><circle cx="32.7" cy="29" r="3.2"/><circle cx="15.3" cy="29" r="3.2"/></g></svg><b>Poly</b></button><button class="mfGear" id="mfOpenPoly" aria-haspopup="dialog" aria-label="Réglages de la polyrythmie"><span aria-hidden="true">▾</span></button></span></div>
       </div>
       <div class="mfCell mfCellPads">
@@ -1289,11 +1289,11 @@ $('dvl').oninput=()=>Object.values(dron).forEach(d=>d.g.gain.setTargetAtTime($('
 $('dsl').onclick=()=>[7,0].forEach(p=>{if(!dsel[p])dtog(p)});
 $('dst').onclick=()=>Object.keys(dsel).forEach(p=>dtog(+p));
 $('nfr').onchange=$('nen').onchange=drBtns;
-function drawDw(){const cv=$('dw');if(!cv.clientWidth)return;const[x,W,H]=fit(cv),cx=W/2,cy=H/2,Ro=Math.min(W,H)/2-6,Ri=Ro*.58,fg=col('--fg'),mu=col('--mut'),ac_=col('--ac'),bl=col('--b'),bd=col('--bd'),fr=$('nfr').checked,en=$('nen').checked;
+function drawDw(){const cv=$('dw');if(!cv.clientWidth)return;const[x,W,H]=fit(cv),cx=W/2,cy=H/2,Ro=Math.min(W,H)/2-6,Ri=Ro*.58,fg=col('--fg'),mu=col('--mut'),ac_='#FFD23F',bl=col('--zc-D')||col('--b'),bd=col('--bd'),fr=$('nfr').checked,en=$('nen').checked;
  for(let pc=0;pc<12;pc++){const a0=-Math.PI/2+(pc-.5)*Math.PI/6,a1=a0+Math.PI/6,nat=NAT[pc],on=!!dron[pc],ar=!!dsel[pc]&&!on;
-  x.beginPath();x.arc(cx,cy,Ro,a0,a1);x.arc(cx,cy,Ri,a1,a0,true);x.closePath();x.fillStyle=on||ar?ac_:nat?bl:mu;x.globalAlpha=on?1:ar?.4:nat?.45:.3;x.fill();x.globalAlpha=1;x.strokeStyle=bd;x.lineWidth=2;x.stroke();
+  x.beginPath();x.arc(cx,cy,Ro,a0,a1);x.arc(cx,cy,Ri,a1,a0,true);x.closePath();x.fillStyle=on||ar?ac_:nat?bl:'#b9893a';x.globalAlpha=on?1:ar?.45:nat?.42:.28;x.fill();x.globalAlpha=1;x.strokeStyle=bd;x.lineWidth=2;x.stroke();
   const am=(a0+a1)/2,r=(Ro+Ri)/2,L=[];if(fr)L.push(FR[pc]+(FB[pc]?'/'+FB[pc]:''));if(en)L.push(EN[pc]+(EB[pc]?'/'+EB[pc]:''));
-  x.fillStyle=on?'#fff':fg;x.textAlign='center';x.textBaseline='middle';x.font=(nat?'700 ':'')+Math.round(Ro*.1)+'px system-ui';L.forEach((t,k)=>x.fillText(t,cx+r*Math.cos(am),cy+r*Math.sin(am)+(k-(L.length-1)/2)*Ro*.12))}
+  x.fillStyle=on?'#241c00':fg;x.textAlign='center';x.textBaseline='middle';x.font=(nat?'700 ':'')+Math.round(Ro*.1)+'px system-ui';L.forEach((t,k)=>x.fillText(t,cx+r*Math.cos(am),cy+r*Math.sin(am)+(k-(L.length-1)/2)*Ro*.12))}
  x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.font='700 '+Ro*.22+'px system-ui';x.fillText($('doc').value,cx,cy+Ro*.04);x.fillText('−',cx-Ro*.3,cy+Ro*.04);x.fillText('+',cx+Ro*.3,cy+Ro*.04);
  x.font=Ro*.09+'px system-ui';x.fillStyle=mu;x.fillText('octave',cx,cy-Ro*.2)}
 $('dw').onclick=e=>{const r=$('dw').getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,Ro=Math.min(r.width,r.height)/2-6,Ri=Ro*.58,d=Math.hypot(dx,dy);
@@ -2430,7 +2430,7 @@ function render(){
 /* ajustement : les 4 cases tiennent toujours dans la hauteur disponible */
 function fit(){const Z=$q('mfZ'),B=Z.querySelector('.mfBody'),tb=$q('tb');if(!Z.offsetParent)return;
  const tbH=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0;
- const top=Z.getBoundingClientRect().top+scrollY,avail=innerHeight-tbH-top-8;
+ const top=Z.getBoundingClientRect().top+scrollY,avail=innerHeight-tbH-top-34;
  let z=1;B.style.zoom=1;let h=Z.getBoundingClientRect().height;
  for(let n=0;n<5&&h>avail+2&&z>.45;n++){z=Math.max(.45,z*avail/h);B.style.zoom=z;h=Z.getBoundingClientRect().height}
  B.style.zoom=z<1?String(z):''}
@@ -14581,7 +14581,7 @@ $("cols").appendChild(host.firstElementChild);
 var S=$("X"),mx=$("xmix");S.style.order=9;
 function strip(n){var m=n==="MS",nm=m?"Master":NM[n],ic=m?ICO:(document.querySelector('.zb[data-z="'+n+'"] .zi')||{innerHTML:ICO}).innerHTML;
  var d=document.createElement("div");d.className="xs"+(m?" xm":"");d.style.setProperty("--c",m?"var(--fg)":"var(--zc-"+n+")");
- d.innerHTML='<div class="xn">'+ic+'<span>'+nm+'</span></div>'+(m?'<div class="xpan"><small>&nbsp;</small><span style="height:18px"></span></div>':'<div class="xpan"><input type="range" min="-100" max="100" step="5" aria-label="Panoramique '+nm+'"><small>C</small></div>')+'<div class="xfw"><div class="xmt"><i></i></div><div class="xfd" role="slider" tabindex="0" aria-label="Volume '+nm+'" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div></div><div class="xv">0%</div><div class="xms">'+(m?'':'<button class="zms" data-mu="'+n+'" title="Mute">M</button><button class="zms" data-so="'+n+'" title="Solo">S</button>')+'</div>';
+ d.innerHTML='<div class="xn">'+ic+'<span>'+nm+'</span></div>'+(m?'<div class="xpan"><small>&nbsp;</small><span style="height:18px"></span></div>':'<div class="xpan"><input type="range" min="-100" max="100" step="5" aria-label="Panoramique '+nm+'"><small>C</small></div>')+'<div class="xfw"><div class="xmt"><i></i></div><div class="xfd" role="slider" tabindex="0" aria-label="Volume '+nm+'" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div></div><div class="xv">0%</div><div class="xms">'+(m?'<button class="zms xmm" id="xmm" title="Mute général (Master)" aria-label="Mute général" aria-pressed="false">M</button>':'<button class="zms" data-mu="'+n+'" title="Mute">M</button><button class="zms" data-so="'+n+'" title="Solo">S</button>')+'</div>';
  mx.appendChild(d);return d}
 var R={};
 ZN.concat(["MS"]).forEach(function(n){var d=strip(n),r={d:d,fd:d.querySelector(".xfd"),fi:d.querySelector(".xfd i"),th:d.querySelector(".xfd b"),mt:d.querySelector(".xmt i"),v:d.querySelector(".xv"),pn:d.querySelector(".xpan input"),pl:d.querySelector(".xpan small"),pk:0};R[n]=r;
@@ -14602,11 +14602,13 @@ ZN.concat(["MS"]).forEach(function(n){var d=strip(n),r={d:d,fd:d.querySelector("
 });
 function draw(r,v){r.fi.style.height="calc((100% - 12px) * "+v/100+")";r.th.style.top="calc(6px + (100% - 12px) * "+(1-v/100)+")";r.v.textContent=v+"%";r.fd.setAttribute("aria-valuenow",v)}
 function peak(a){if(!a)return 0;var b=new Uint8Array(a.fftSize);a.getByteTimeDomainData(b);var m=0;for(var i=0;i<b.length;i++){var x=Math.abs(b[i]-128);if(x>m)m=x}return m/128}
-function sync(){ZN.concat(["MS"]).forEach(function(n){var r=R[n],v=r.get();draw(r,v);if(r.pn){var p=+$("zp"+n).value;if(+r.pn.value!==p)r.pn.value=p;var pv=Math.round(p*.6);r.pl.textContent=pv===0?"C":(pv<0?"G ":"D ")+Math.abs(pv)}})}
+function mmSet(f){var q=$("xmm");if(!q)return;q.classList.toggle("on",f);q.setAttribute("aria-pressed",String(f));R.MS.d.classList.toggle("xmuted",f)}
+var mm0=$("xmm");if(mm0)mm0.onclick=function(){var f=!forced;window.vMuteAll(f);mmSet(f)};
+function sync(){if(R.MS&&R.MS.d.classList.contains("xmuted")!==forced)mmSet(forced);ZN.concat(["MS"]).forEach(function(n){var r=R[n],v=r.get();draw(r,v);if(r.pn){var p=+$("zp"+n).value;if(+r.pn.value!==p)r.pn.value=p;var pv=Math.round(p*.6);r.pl.textContent=pv===0?"C":(pv<0?"G ":"D ")+Math.abs(pv)}})}
 var raf=0;
 function loop(){if(S.hidden){raf=0;return}sync();ZN.concat(["MS"]).forEach(function(n){var r=R[n],a=n==="MS"?(ac&&ac._ma):(ac&&ac._an&&ac._an[n]),p=peak(a);r.pk=Math.max(p,r.pk*.88);r.mt.style.height=Math.min(100,Math.sqrt(r.pk)*100)+"%"});raf=requestAnimationFrame(loop)}
 window.vXz=function(zo){var on=zo==="X";S.hidden=!on;xb.className="zb s0"+(on?" zop":"");xb.setAttribute("aria-selected",String(on));zc.classList.toggle("zca",on);S.classList.toggle("zsa",on);if(on&&!raf){sync();raf=requestAnimationFrame(loop)}};
-$("xrs").onclick=function(){ZN.forEach(function(n){var e=$("zv"+n);e.value=e.defaultValue;if(e.oninput)e.oninput();var p=$("zp"+n);p.value=0;p.dispatchEvent(new Event("input"))});R.MS.set(100);
+$("xrs").onclick=function(){ZN.forEach(function(n){var e=$("zv"+n);e.value=e.defaultValue;if(e.oninput)e.oninput();var p=$("zp"+n);p.value=0;p.dispatchEvent(new Event("input"))});R.MS.set(100);window.vMuteAll(false);mmSet(false);
  document.querySelectorAll(".zr [data-mu].on,.zr [data-so].on").forEach(function(b){b.click()});window.zfill&&window.zfill();sync()};
 sync();
 })();
@@ -16794,5 +16796,13 @@ html[data-vz=X]:not(.acc) #X .xmix{border:none}
 function sync(){var b=document.querySelector(".zb.zop");var z=b&&b.dataset.z;if(z&&r.dataset.vz!==z)r.dataset.vz=z}
 new MutationObserver(sync).observe(bar,{subtree:true,attributes:true,attributeFilter:["class"]});sync();setTimeout(sync,600)})();
 </script>
+<style id="vq2css">
+#mfq .mfQuad,#mfpw .mfQuad{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(min-content,1fr)!important;gap:10px}
+#mfq .mfPcts .chip#mfOrig,#mfpw .mfPcts .chip#mfOrig{width:38px;min-width:0;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.xs.xm .zms.xmm{width:42px}
+.xs .zms.xmm.on{background:#7a3b3b;border-color:#a85252;color:#fff}
+.xs.xm.xmuted .xfw,.xs.xm.xmuted .xv{opacity:.4}
+.xs.xm .xms{visibility:visible}
+</style>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body></html>
