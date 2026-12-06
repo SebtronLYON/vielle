@@ -16774,5 +16774,25 @@ function pops(){[].forEach.call(document.querySelectorAll(".mfPop"),function(p){
   var y0=null;hd.addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});hd.addEventListener("touchend",function(e){if(y0!=null&&e.changedTouches[0].clientY-y0>70)cl.click();y0=null},{passive:true})}})}
 new MutationObserver(pops).observe(document.body,{childList:true,subtree:true});pops()})();
 </script>
+<style id="vzcss">
+html[data-vz=M]{--vz:var(--zc-M)}html[data-vz=L]{--vz:var(--zc-L)}html[data-vz=R]{--vz:var(--zc-R)}html[data-vz=D]{--vz:var(--zc-D)}html[data-vz=X]{--vz:var(--zc-X)}
+html[data-vz]:not(.acc){--page:color-mix(in srgb,var(--vz) 30%,#2a2d45)}
+body{transition:background-color .25s}
+html[data-vz]:not(.acc) #hb{border-bottom-color:color-mix(in srgb,var(--vz) 75%,#fff 10%)}
+html[data-vz]:not(.acc) #tb{border-top-color:color-mix(in srgb,var(--vz) 75%,#fff 10%)}
+html[data-vz]:not(.acc) #cols>section{border:2px solid color-mix(in srgb,var(--vz) 70%,#000)}
+/* liseré des cases, par zone */
+html[data-vz=L]:not(.acc) #kgrp,html[data-vz=L]:not(.acc) #eng{border-color:color-mix(in srgb,var(--vz) 65%,#000);border-width:2px}
+html[data-vz=R]:not(.acc) #R .whw,html[data-vz=R]:not(.acc) #R .mvy,html[data-vz=R]:not(.acc) #R .vyg{border-color:color-mix(in srgb,var(--vz) 65%,#000)}
+html[data-vz=R]:not(.acc) #R .mbt:not(.vfb):not(.fsb):not(.gear):not(#cun):not(#crd){border-color:color-mix(in srgb,var(--vz) 55%,#000)}
+html[data-vz=D]:not(.acc) #D .ctl{border-color:color-mix(in srgb,var(--vz) 65%,#000);border-width:2px}
+html[data-vz=D]:not(.acc) #D .mbt:not(.vfb):not(.fsb):not(.gear):not(#bdun):not(#bdrd){border-color:color-mix(in srgb,var(--vz) 55%,#000)}
+html[data-vz=X]:not(.acc) #X .xmix{border:none}
+</style>
+<script id="vzjs">
+(function(){var r=document.documentElement,bar=document.getElementById("zbs")||document.body;
+function sync(){var b=document.querySelector(".zb.zop");var z=b&&b.dataset.z;if(z&&r.dataset.vz!==z)r.dataset.vz=z}
+new MutationObserver(sync).observe(bar,{subtree:true,attributes:true,attributeFilter:["class"]});sync();setTimeout(sync,600)})();
+</script>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body></html>
