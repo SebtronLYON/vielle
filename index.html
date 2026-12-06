@@ -522,7 +522,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
  </div>
  <div class="ctl" id="czp" hidden><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><button id="czpv" class="pb" aria-label="Tour précédent" style="flex:none;min-width:48px">‹</button><b id="czt">Tour 1/1</b><button id="cznx" class="pb" aria-label="Tour suivant" style="flex:none;min-width:48px">›</button><button class="p" id="czx">OK</button></div><div class="cwc" style="margin:8px auto 0;width:max-content"><b>Coup de (ce tour)</b><div class="whw"><div class="wh" id="czy" title="Nombre de divisions de ce tour (1 à 8)"></div></div></div><div id="czb"></div><div class="row" style="justify-content:center;margin-top:8px"><button class="pb" id="mcp">Copier ce tour vers tous</button><button class="pb" id="mdp">Ajouter une copie</button><button class="pb" id="mcl">Tout effacer</button></div><div class="row" id="cpcr" style="justify-content:center;margin-top:6px;flex-wrap:wrap;gap:6px"><button class="pb" id="mcc">⧉ Copier ce tour</button><button class="pb" id="mcv" hidden>Coller ici</button></div><div class="row" id="cpct" style="justify-content:center;flex-wrap:wrap;gap:6px;margin-top:4px" hidden></div></div>
   <div class="row mline" id="cline"><span class="cgrp"><button id="cplay" class="mbt" aria-label="Lecture / arrêt" title="Lecture / arrêt">▶</button></span><span class="cgrp"><button id="cpat" class="mbt" aria-expanded="false" title="Presets : modèles et mes rythmes enregistrés">PRESETS</button><button id="cpoly" class="mbt" aria-expanded="false" title="Deux parties A / B sur une ou deux roues">POLY</button></span><span class="cgrp"><button id="cvx" class="mbt vbtn" aria-pressed="false" title="Touchez : voix du décompte on/off · glissez vers le haut/bas : volume"><i class="vf"></i><span>VOIX</span></button><button id="cset" class="mbt" aria-expanded="false" title="Tous les réglages du coup de poignet">RÉGLAGES</button><button id="ckp" class="mbt" aria-pressed="false" title="Afficher la partition du clavier sous celle du chien">CLAVIER</button></span></div>
- <div class="ctl" id="cpatp" hidden><b>Mes presets</b><div class="row"><button class="pb" id="cpo" style="flex:1">📂 Ouvrir un preset…</button><button class="pb" id="cps" style="flex:1">＋ Enregistrer sous…</button></div><label>Modèles d’usine (appliqués à la partie choisie)<select id="pre"><option value="">Choisir…</option></select></label><div class="row"><button class="pb" id="rcp" style="flex:none">Copier le code</button><input type="text" id="rim" placeholder="Coller un code" style="flex:1;min-width:110px"><button class="pb" id="rin" style="flex:none">Importer</button></div></div>
+ <div class="ctl" id="cpatp" hidden><b>Mes presets</b><div class="row"><button class="pb" id="cpo" style="flex:1">📂 Ouvrir un preset…</button><button class="pb" id="cps" style="flex:1">＋ Enregistrer sous…</button></div><label>Banque de coups de poignet (appliqués à la partie choisie)<select id="pre"><option value="">Choisir…</option></select></label><div class="row"><button class="pb" id="rcp" style="flex:none">Copier le code</button><input type="text" id="rim" placeholder="Coller un code" style="flex:1;min-width:110px"><button class="pb" id="rin" style="flex:none">Importer</button></div></div>
  <div class="ctl" id="cpolyp" hidden><div class="row"><label><input type="radio" name="ed" value="0" checked> Partie A</label><label><input type="radio" name="ed" value="1"> Partie B</label><label class="ck"><input type="checkbox" id="bon"> B active</label><select id="view"><option value="same">Même roue</option><option value="two">Deux roues</option></select></div><b>Mes polyrythmes</b><small style="color:var(--mut)">Enregistre les parties A et B ensemble, dans la même banque que les presets.</small><div class="row"><button class="pb" id="cyo" style="flex:1">📂 Ouvrir…</button><button class="pb" id="cys" style="flex:1">＋ Enregistrer sous…</button></div></div>
  <div id="cvy" class="mvy" hidden><small id="cvn"></small><b id="cvs"></b><div id="cvr" class="vyr"></div><canvas id="w1"></canvas><canvas id="w2" hidden></canvas></div>
  <div id="cy"></div>
@@ -1124,7 +1124,7 @@ $("kexp").onclick=async()=>{if(!score.length){$("mxs").textContent="Rien à expo
 $("demo").onclick=demo;$("dmo").onchange=demo;
 $("tr").oninput=e=>{ktr=parseInt(e.target.value)||0;kinfo()};
 {const dm=$("dmo"),bt=$("kdemo"),ls=$("kdl");function kdBuild(){ls.innerHTML="";[...dm.options].forEach((o,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.textContent=o.text;b.setAttribute("aria-selected",String(+dm.value===i));b.onclick=()=>{dm.value=i;ls.hidden=true;bt.setAttribute("aria-expanded","false");demo()};ls.appendChild(b)});try{window.vLib&&window.vLib(ls,()=>{ls.hidden=true;bt.setAttribute("aria-expanded","false")})}catch(e){console.warn(e)}}
-window.kdSync=()=>{const o=dm.options[dm.selectedIndex];if(o)$("kdn").textContent=o.text.replace(/\s—\s[\d/]+$/,"");[...ls.children].forEach((b,i)=>b.setAttribute("aria-selected",String(+dm.value===i)))};
+window.kdSync=()=>{const o=dm.options[dm.selectedIndex];if(o)$("kdn").textContent=o.text.replace(/\s—\s[\d/]+$/,"");[...ls.querySelectorAll("button[role=option]")].forEach((b,i)=>b.setAttribute("aria-selected",String(+dm.value===i)))};
 bt.onclick=e=>{e.stopPropagation();if(ls.hidden){kdBuild();ls.hidden=false;bt.setAttribute("aria-expanded","true");const a=ls.querySelector('[aria-selected=true]');a&&a.scrollIntoView({block:"nearest"})}else{ls.hidden=true;bt.setAttribute("aria-expanded","false")}};
 document.addEventListener("click",e=>{if(!ls.hidden&&!ls.contains(e.target)){ls.hidden=true;bt.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ls.hidden){ls.hidden=true;bt.setAttribute("aria-expanded","false")}});
 kdSync();
@@ -16627,6 +16627,7 @@ window.vLib=function(ls,close){
 };
 window.vLib.byTitle=function(t){for(var i=0;i<LIB.length;i++)if(LIB[i].t===t){load(LIB[i]);return true}return false};
 window.vLib.titles=function(){return LIB.map(function(i){return i.t})};
+try{load(LIB[1])}catch(e){console.warn("morceau par défaut",e)}
 })();
 </script>
 <style id="vuxcss">
@@ -16766,6 +16767,10 @@ function decorate(L){var dm=$("dmo"),N=dm?dm.options.length:0,btns=[].slice.call
   var st=document.createElement("span");st.className="kds";st.setAttribute("role","button");st.setAttribute("aria-label","Favori");
   var paint=function(){var on=fav.indexOf(title)>=0;st.classList.toggle("on",on);st.textContent=on?"★":"☆"};paint();
   st.onclick=function(e){e.stopPropagation();var k=fav.indexOf(title);if(k>=0)fav.splice(k,1);else fav.push(title);ss("vfav",fav);paint();apply()};b.appendChild(st)});
+ var DC=null;(function(){var tp=btns.filter(function(b){return b.parentElement===L});if(!tp.length)return;var h=document.createElement("button");h.type="button";h.className="kdf";h.setAttribute("aria-expanded","false");
+  h.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span></span><small>'+tp.length+'</small>';h.querySelector("span").textContent="📁 Démos";
+  var c=document.createElement("div");c.className="kdfc";c.hidden=true;c.dataset.dm="1";L.insertBefore(h,tp[0]);L.insertBefore(c,tp[0]);tp.forEach(function(b){c.appendChild(b)});
+  h.onclick=function(e){e.stopPropagation();var o=c.hidden;c.hidden=!o;h.setAttribute("aria-expanded",String(o))};DC=c})();
  var bar=document.createElement("div");bar.className="vlb";bar.innerHTML='<input type="search" placeholder="Rechercher un morceau…" aria-label="Rechercher un morceau" autocomplete="off"><button type="button" class="vls" title="Changer le tri"></button><button type="button" class="vlf" aria-pressed="false" title="Favoris seulement">★</button>';
  var em=document.createElement("div");em.className="vlempty";em.textContent="Aucun morceau ne correspond.";em.hidden=true;em.style.order="99";
  L.appendChild(bar);L.appendChild(em);
@@ -16774,9 +16779,9 @@ function decorate(L){var dm=$("dmo"),N=dm?dm.options.length:0,btns=[].slice.call
  function apply(){var q=inp.value.trim().toLowerCase(),n=0;
   btns.forEach(function(b){var ok=(!q||(b.dataset.t+" "+b.dataset.m).toLowerCase().indexOf(q)>=0)&&(!favOnly||fav.indexOf(b.dataset.t)>=0);b.hidden=!ok;if(ok)n++});
   [].forEach.call(L.querySelectorAll(".kdfc"),function(c){var any=[].some.call(c.querySelectorAll("button[role=option]"),function(b){return!b.hidden}),h=c.previousElementSibling;if(h&&h.classList.contains("kdf"))h.hidden=!any&&!!(q||favOnly);if((q||favOnly)&&any)c.hidden=false});
-  var top=btns.filter(function(b){return b.parentElement===L}),ref=L.querySelector(".kdf")||bar,s=top.slice();
+  var top=btns.filter(function(b){return b.parentElement===(DC||L)}),ref=L.querySelector(".kdf")||bar,s=top.slice();
   if(sort==="A→Z")s.sort(function(a,b){return a.dataset.t.localeCompare(b.dataset.t,"fr")});else if(sort==="tempo")s.sort(function(a,b){return bpmOf(a)-bpmOf(b)});
-  if(sort!=="ordre")s.forEach(function(b){L.insertBefore(b,ref)});
+  if(sort!=="ordre")s.forEach(function(b){if(DC)DC.appendChild(b);else L.insertBefore(b,ref)});
   em.hidden=n>0}
  bs.textContent="Tri : "+sort;
  bs.onclick=function(e){e.stopPropagation();sort=SORTS[(SORTS.indexOf(sort)+1)%3];ss("vsort",sort);bs.textContent="Tri : "+sort;apply()};
@@ -16786,7 +16791,21 @@ function decorate(L){var dm=$("dmo"),N=dm?dm.options.length:0,btns=[].slice.call
  [].forEach.call(L.querySelectorAll(".kdf"),function(h){var nm=h.querySelector("span").textContent.replace(/^📁\s*/,""),c=h.nextElementSibling;if(c&&nm in fo){c.hidden=!fo[nm];h.setAttribute("aria-expanded",String(!!fo[nm]))}h.addEventListener("click",function(){setTimeout(function(){if(c){fo[nm]=!c.hidden;ss("vfo",fo)}},0)})});
  if(sort!=="ordre")apply();
  try{if(matchMedia("(pointer:fine)").matches)setTimeout(function(){inp.focus({preventScroll:true})},30)}catch(e){}}
-window.vLib=function(L,close){if(origLib)origLib(L,close);try{decorate(L)}catch(e){console.warn("bibliothèque",e)}};
+var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function reorg(L,close){var ctx=window.vLibCtx;window.vLibCtx=null;
+ [].slice.call(L.querySelectorAll(":scope > .kdf")).forEach(function(h){var sp=h.querySelector("span"),c=h.nextElementSibling;if(!sp||!c)return;var dm=c.dataset.dm==="1";
+  if(!dm)sp.textContent="📁 Projet · "+sp.textContent.replace(/^📁\s*/,"");var o=dm?2:1;h.style.order=o;c.style.order=o});
+ var pre=$("pre"),opts=pre?[].slice.call(pre.options).filter(function(o){return o.value!==""}):[];
+ if(opts.length){var op=ctx==="R",h=document.createElement("button");h.type="button";h.className="kdf";h.setAttribute("aria-expanded",String(op));h.innerHTML=CHEV+'<span></span><small>'+opts.length+'</small>';h.querySelector("span").textContent="🐾 Banque de coups de poignet";
+  var c=document.createElement("div");c.className="kdfc";c.hidden=!op;c.dataset.bq="1";
+  opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="kdi";b.dataset.t=o.text;b.innerHTML='<span class="kdt"><span></span></span>';b.querySelector(".kdt span").textContent=o.text;
+   b.onclick=function(e){e.stopPropagation();try{close()}catch(x){}try{window.zOpen&&zOpen("R")}catch(x){}setTimeout(function(){pre.value=o.value;pre.dispatchEvent(new Event("change",{bubbles:true}))},150)};c.appendChild(b)});
+  h.onclick=function(e){e.stopPropagation();var o=c.hidden;c.hidden=!o;h.setAttribute("aria-expanded",String(o))};
+  var od=op?0:3;h.style.order=od;c.style.order=od;L.appendChild(h);L.appendChild(c);
+  var inp=L.querySelector(".vlb input");if(inp)inp.addEventListener("input",function(){var q=inp.value.trim().toLowerCase(),n=0;[].forEach.call(c.children,function(b){var ok=!q||b.dataset.t.toLowerCase().indexOf(q)>=0;b.hidden=!ok;if(ok)n++});
+   if(q){h.hidden=n===0;c.hidden=n===0;if(n)h.setAttribute("aria-expanded","true")}else h.hidden=false})}}
+window.vOpenLib=function(z){window.vFromMenu=Date.now();window.vLibCtx=z==="R"?"R":null;var d=$("kdemo");if(d)d.click()};
+window.vLib=function(L,close){if(origLib)origLib(L,close);try{decorate(L)}catch(e){console.warn("bibliothèque",e)}try{reorg(L,close)}catch(e){console.warn("bibliothèque",e)}};
 if(origLib){window.vLib.byTitle=origLib.byTitle;window.vLib.titles=origLib.titles}
 })();
 </script>
@@ -16924,8 +16943,8 @@ tr(function(){var b=$("ckp"),z=document.querySelector('.zb[data-z="L"] svg');if(
 /* ---------- CHIEN : modèles d'usine & code dans le menu Fichier ---------- */
 (function(){var n=0,t=setInterval(function(){n++;var m=document.querySelector("#R .vfm");
  if(m){clearInterval(t);if($("vpreit"))return;
-  var b=document.createElement("button");b.id="vpreit";b.className="mbt";b.setAttribute("role","menuitem");b.title="Modèles d’usine, copier / coller un code";
-  b.innerHTML='🎼<span class="hw"> Modèles &amp; code…</span>';
+  var b=document.createElement("button");b.id="vpreit";b.className="mbt";b.setAttribute("role","menuitem");b.title="Banque de coups de poignet, copier / coller un code";
+  b.innerHTML='🎼<span class="hw"> Banque &amp; code…</span>';
   b.onclick=function(){var cp=$("cpat"),a=document.querySelector("#R .vfb");if(!cp)return;var r=(a||b).getBoundingClientRect();
    cp.style.left=r.left+"px";cp.style.top=r.top+"px";cp.style.width=r.width+"px";cp.style.height=r.height+"px";
    setTimeout(function(){cp.click()},40)};
@@ -17123,7 +17142,7 @@ try{var cvy=$("cvy"),w1=$("w1"),cvs=$("cvs"),cvn=$("cvn"),rc1=$("rc1");if(cvy&&w
 .h1a .hl{min-width:0;flex:1 1 auto}.h1a .hl .ttl{min-width:0}.h1a .hl .vcl{order:-1;margin-right:4px}
 .vfn{display:flex;align-items:center;gap:6px;max-width:clamp(140px,calc(50vw - 300px),460px);background:none;border:0;padding:0;margin:0;color:var(--fg);font:inherit;font-size:13px;line-height:1.2;cursor:pointer;text-align:left}
 .vfn{overflow:hidden;min-width:0}.vfn svg{flex:none;opacity:.85}.vfn .vfnw{overflow:hidden;min-width:0;flex:0 1 auto;display:block;-webkit-mask-image:none}.vfn .vfnt{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}.vfn .vfnn{font-weight:800;white-space:nowrap;flex:none}.vfn.mq .vfnw{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}.vfn.mq .vfnt{animation:vmq var(--mqt,9s) ease-in-out infinite alternate}@keyframes vmq{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--mqd,0px))}}@media(prefers-reduced-motion:reduce){.vfn.mq .vfnt{animation:none}}
-.vfn .vfnm{color:inherit;opacity:.85;font-weight:500;white-space:nowrap;flex:none}.h1a .hl{overflow:clip;overflow-clip-margin:6px}
+.vfn .vfnm{color:inherit;opacity:.85;font-weight:500;white-space:nowrap;flex:none}.h1a .hl{overflow:clip;overflow-clip-margin:6px;max-width:calc(100% - 20px)}.h1a .hl .ttl{min-width:0;max-width:100%}.vfn{max-width:100%!important}
 .vfn.emp .vfnn{font-weight:500;font-style:italic;color:var(--mut)}.vfn:hover .vfnn{text-decoration:underline}
 #cvn{display:none!important}
 #mi{display:none}#mi.vwarn{display:block}
@@ -17192,10 +17211,10 @@ G(function(){setInterval(function(){var c=document.querySelector(".kcap");if(!c)
 /* 5. nom du fichier dans l'en-tête */
 var FI='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>';
 function mk(z){var s=$(z),t=s&&s.querySelector(".ttl"),sm=t&&t.querySelector("small");if(!t||!sm)return null;sm.style.display="none";var b=document.createElement("button");b.type="button";b.className="vfn";b.innerHTML=FI+'<span class="vfnw"><span class="vfnt"><span class="vfnn"></span><span class="vfnm"></span></span></span>';t.appendChild(b);
- b.onclick=function(){var f=s.querySelector(".vfb");if(f)f.click()};return{b:b,n:b.querySelector(".vfnn"),m:b.querySelector(".vfnm")}}
+ b.onclick=function(e){e.stopPropagation();if(window.vOpenLib)window.vOpenLib(z)};return{b:b,n:b.querySelector(".vfnn"),m:b.querySelector(".vfnm")}}
 var HL,HR,lt="",lastT=null;
 function mq(h){if(!h)return;var w=h.b.querySelector(".vfnw"),t=h.b.querySelector(".vfnt");if(!w||!t)return;var d=t.scrollWidth-w.clientWidth;if(d>2){var v=-(d+10)+"px";if(h.b.style.getPropertyValue("--mqd")!==v)h.b.style.setProperty("--mqd",v);h.b.style.setProperty("--mqt",Math.max(5,Math.round(d/28+3))+"s");h.b.classList.add("mq")}else{h.b.classList.remove("mq");h.b.style.removeProperty("--mqd")}}
-function put(h,name,meta,emp,tip){if(!h)return;var k=name+"|"+meta+"|"+emp;if(h.k===k)return;h.k=k;h.n.textContent=name;h.m.textContent=meta?"· "+meta:"";h.b.classList.toggle("emp",!!emp);h.b.title=tip+" — cliquer pour ouvrir le menu Fichier";h.b.setAttribute("aria-label",tip+". Ouvrir le menu Fichier")}
+function put(h,name,meta,emp,tip){if(!h)return;var k=name+"|"+meta+"|"+emp;if(h.k===k)return;h.k=k;h.n.textContent=name;h.m.textContent=meta?"· "+meta:"";h.b.classList.toggle("emp",!!emp);h.b.title=tip+" — cliquer pour ouvrir la bibliothèque";h.b.setAttribute("aria-label",tip+". Ouvrir la bibliothèque")}
 function tick(){G(function(){
  if(!HL)HL=mk("L");if(!HR)HR=mk("R");
  var mi=$("mi"),tx=mi?mi.textContent:"",ti=window.kTitle||"";
@@ -17234,6 +17253,31 @@ setInterval(tick,400);tick();
 function hit(e){var r=d.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;try{return devLb.find(function(q){return px>=q[2]&&px<=q[2]+q[4]&&py>=q[3]&&py<=q[3]+q[5]})}catch(x){return null}}
 d.addEventListener("click",function(e){var q=hit(e);if(q){e.stopPropagation();try{cpZoomOpen(q[1])}catch(x){console.error(x)}}},true);
 d.addEventListener("mousemove",function(e){d.classList.toggle("vlb",!!hit(e))});
+})();</script>
+<style id="vq9css">
+#top .hbz{border-color:transparent!important}
+.h1a .hact>.mbt{height:36px!important;min-height:0!important;min-width:40px;padding:0 10px;box-sizing:border-box;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
+.h1a .hact>.mbt.vfb{padding:0 12px}.h1a .hact>.mbt.fsb,.h1a .hact>.mbt.gear{width:40px;padding:0}
+.h1a .hact{align-items:center;flex-shrink:0}.h1a .hmid{flex-shrink:0}
+.h1a .hmid{align-items:center}.h1a .hmid .kw{transform:translateY(4px)}
+.h1a .hmid .zms{width:32px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.kdl .kdf{margin-top:8px}.kdl.vfp .vfh{order:-2}
+</style>
+<script id="vq9js">(function(){var $=function(i){return document.getElementById(i)},busy=0,sig="",tm=null;
+function uz(){var m=/(\d+)/.exec(($("hzv")||{}).textContent||"100");return(m?+m[1]:100)/100}
+function setZ(z){["tin","cols"].forEach(function(i){var e=$(i);if(e)e.style.zoom=Math.abs(z-1)<.001?"":z});var c=$("cols");if(c)c.style.maxWidth=z<.995?Math.round(1200/z)+"px":""}
+function over(){var d=document.scrollingElement||document.documentElement;return d.scrollHeight-innerHeight}
+function nodes(){var t=$("tin");return t?t.getElementsByTagName("*").length:0}
+function fit(){if(busy)return;busy=1;try{var u=uz();setZ(u);var f=1;
+ if(innerWidth>=700&&u<=1){while(over()>1&&f>.6){f=Math.round((f-.04)*100)/100;setZ(u*f)}}
+ document.documentElement.dataset.vfit=f<1?String(f):""}catch(e){try{console.error(e)}catch(_){}}finally{busy=0}
+ sig=[document.documentElement.dataset.vz,innerWidth,innerHeight,uz(),nodes()].join("|")}
+function later(ms){clearTimeout(tm);tm=setTimeout(fit,ms||120)}
+window.addEventListener("resize",function(){later(150)});
+try{new MutationObserver(function(){later(500)}).observe(document.documentElement,{attributes:true,attributeFilter:["data-vz"]})}catch(e){}
+["hzm","hzp"].forEach(function(i){var b=$(i);if(b)b.addEventListener("click",function(){later(60)})});
+setInterval(function(){if(busy)return;var cur=[document.documentElement.dataset.vz,innerWidth,innerHeight,uz(),nodes()].join("|");if(cur!==sig)later(200);else if(innerWidth>=700&&uz()<=1&&over()>1&&(+document.documentElement.dataset.vfit||1)>.6)later(100)},1000);
+setTimeout(fit,1500);
 })();</script>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body></html>
