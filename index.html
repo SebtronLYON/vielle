@@ -1314,7 +1314,7 @@ function mApply(js){const o=JSON.parse(js);setMeter(o.x,o.y);mgrp=o.g||null;mbea
 function mBtn(){const u=$("mun"),r=$("mrd");if(!u)return;u.disabled=!(mus.length||(mst0!==null&&mSt()!==mst0));r.disabled=!mrs.length}
 function mTrack(){if(mskip)return;mBtn();clearTimeout(mtm);mtm=setTimeout(()=>{const c=mSt();if(mst0!==null&&c!==mst0){mus.push(mst0);if(mus.length>60)mus.shift();mrs=[]}mst0=c;mBtn()},450)}
 const gst=i=>{if(!mgrp)return i===0;let a=0;for(const g of mgrp){if(i===a)return true;a+=g}return false},gnum=i=>{if(!mgrp)return i+1;let a=0;for(const g of mgrp){if(i<a+g)return i-a+1;a+=g}return i+1};
-let cvv=100,ckv=100,ckn=false,mvv=100,mbeat=[],msn=[],msub=1,mpn=0,psnd="p",mbn=0,lcb=-2,taps=[];
+let cvv=100,ckv=100,ckn=false,mvv=100,mbeat=[],msn=[],msub=1,mpn=0,psnd="h",mbn=0,lcb=-2,taps=[];
 const mb=i=>mbeat[i]!==undefined?mbeat[i]:(mgrp?(gst(i)?2:1):i==0?2:(mY==8&&bpt>=6&&bpt%3==0&&i%3==0)?2:1);
 let paint=null,lpT=0,lpDone=false,vdr=null,snpEl=null;
 function closeSnd(){if(snpEl){snpEl.remove();snpEl=null}}
@@ -14729,7 +14729,7 @@ function defs0(){var rp=split(lbl("#hrp","Suivre reprises, D.S. et Coda : oui"))
  ].filter(function(d){return !d.hide&&d.g!=="Jouer"&&d.g!=="Zones"&&!(d.forget&&!(window.vSongCfg&&window.vSongCfg.has()))})}
 function hmp(a){var b=mp.querySelector('[data-a="'+a+'"]');if(b)b.click()}
 var M=document.createElement("div");M.id="vmenu";M.hidden=true;M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");M.setAttribute("aria-label","Menu");
-M.innerHTML='<div class="vmw"><div class="vmb"><i>'+zi("L")+'</i><div><b>Vielle à roue</b><small>outil pédagogique · <span id="vver">v1.7 · déc. 2026</span></small></div></div><div class="vmh"><h2>Menu</h2><button type="button" id="vmfs" aria-label="Plein écran" title="Plein écran">'+IC.fs+'</button><button type="button" id="vmx" aria-label="Fermer le menu">✕</button></div><input type="search" id="vmq" placeholder="Rechercher dans le menu…" aria-label="Rechercher dans le menu" autocomplete="off"><div id="vmbody"></div><div class="vmab" id="vmab" hidden></div></div>';
+M.innerHTML='<div class="vmw"><div class="vmb"><i>'+zi("L")+'</i><div><b>Vielle à roue</b><small>outil pédagogique · <span id="vver">v1.8 · déc. 2026</span></small></div></div><div class="vmh"><h2>Menu</h2><button type="button" id="vmfs" aria-label="Plein écran" title="Plein écran">'+IC.fs+'</button><button type="button" id="vmx" aria-label="Fermer le menu">✕</button></div><input type="search" id="vmq" placeholder="Rechercher dans le menu…" aria-label="Rechercher dans le menu" autocomplete="off"><div id="vmbody"></div><div class="vmab" id="vmab" hidden></div></div>';
 document.body.appendChild(M);
 $("vmfs").firstChild.style.cssText="width:22px;height:22px";
 function render(){var D=defs(),body=$("vmbody"),g=null,h="",cur=null,q=(($("vmq")||{}).value||"").trim().toLowerCase();if(q){D=D.filter(function(d){return(d.t+" "+(d.s||"")+" "+d.g).toLowerCase().indexOf(q)>=0})}var advo=adv||!!q;if(!D.length){body.innerHTML='<div class="vmempty">Rien ne correspond à « '+q.replace(/[<>&]/g,"")+' ».</div>';return}
@@ -17650,6 +17650,14 @@ var lastMsg=0;function block(e){if(!vHomoOn())return;var n=e.target&&e.target.id
 var bt=document.getElementById("chom"),cb=document.getElementById("chm");
 function sync(){if(!bt||!cb)return;bt.classList.toggle("on",cb.checked);bt.setAttribute("aria-pressed",cb.checked?"true":"false")}
 if(bt&&cb){bt.addEventListener("click",function(){cb.checked=!cb.checked;cb.dispatchEvent(new Event("change"));sync()});cb.addEventListener("change",sync);sync();setInterval(sync,700)}
+})();
+</script>
+<script id="vpolyauto">
+(function(){var auto=true,pm=0;
+function def(b){return Math.min(16,Math.max(2,b*2))}
+["mpm","mpa","mfPolyM","mfPolyP"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("click",function(ev){if(ev.isTrusted)auto=false},true)});
+setInterval(function(){try{if(pm===0&&mpn>0)auto=true;pm=mpn;
+ if(auto&&mpn>0&&mpn!==def(bpt)){mpn=def(bpt);pm=mpn;var e=document.getElementById("mpn");if(e)e.textContent=mpn;if(window.mqRefresh)mqRefresh()}}catch(x){}},200);
 })();
 </script>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
