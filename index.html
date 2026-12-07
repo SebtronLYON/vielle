@@ -17413,7 +17413,7 @@ var $=function(i){return document.getElementById(i)},R=document.documentElement;
 function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function redraw(){try{window.dispatchEvent(new Event("resize"))}catch(e){}}
 /* ---- nouveautés (page Infos) ---- */
-window.vNews='<hr><b>Nouveautés v1.4</b><br>Chien : avec une levée (anacrouse), le motif démarre au 1er temps de la première mesure complète, pas sur la mesure de la levée. Nouvelle option « 1 coup par note du Clavier » (homorythmie) dans les réglages du Chien.<br><b>Nouveautés v1.3</b><br>Clavier : deux nouveaux sons de mélodie, « Chanterelle grave » (par défaut) et « Chanterelle aiguë », échantillonnés note par note avec leur attaque ; l’ancien sample reste disponible (« sample d’origine »).<br><b>Nouveautés v1.2</b><br>En mode aide, le curseur « ? » ne recouvre plus les pads du Chien (édition possible, pas de bulle sur les pads). Zoom A−/A+ dans le menu (barre du haut allégée), plus de plein écran par zone, bouton Partie actif dès le début du morceau, −/+ des mesures corrigé sur téléphone.<br><b>Nouveautés v1.1</b><br>Raccourcis : Espace lecture/pause · ←/→ note à note · Option+←/→ mesure · ↑/↓ partie · Option+↑/↓ tempo · 1 à 5 zones.<br>Mode élève, mode scène, thèmes clair / contraste, animations réduites, banques de réglages réunies, export de la partition, objectif de tempo dans la boucle.';
+window.vNews='<hr><b>Nouveautés v1.4</b><br>Chien : avec une levée (anacrouse), le motif démarre au 1er temps de la première mesure complète, pas sur la mesure de la levée. Nouvelle option « 1 coup par note du Clavier » (homorythmie) dans les réglages du Chien. Le Chien (note et cordes frottées) et les Bourdons suivent la tonalité du morceau (case « Suivre la tonalité du morceau »). Préréglages d’accords complétés (DO SOL … FA DO) et ajoutés aux Bourdons.<br><b>Nouveautés v1.3</b><br>Clavier : deux nouveaux sons de mélodie, « Chanterelle grave » (par défaut) et « Chanterelle aiguë », échantillonnés note par note avec leur attaque ; l’ancien sample reste disponible (« sample d’origine »).<br><b>Nouveautés v1.2</b><br>En mode aide, le curseur « ? » ne recouvre plus les pads du Chien (édition possible, pas de bulle sur les pads). Zoom A−/A+ dans le menu (barre du haut allégée), plus de plein écran par zone, bouton Partie actif dès le début du morceau, −/+ des mesures corrigé sur téléphone.<br><b>Nouveautés v1.1</b><br>Raccourcis : Espace lecture/pause · ←/→ note à note · Option+←/→ mesure · ↑/↓ partie · Option+↑/↓ tempo · 1 à 5 zones.<br>Mode élève, mode scène, thèmes clair / contraste, animations réduites, banques de réglages réunies, export de la partition, objectif de tempo dans la boucle.';
 /* ---- réglages du Clavier (sans le morceau) ---- */
 var LP=["tr","kxf","vsk","ksn","vkm","klo","fgm","kvv","klp","vsc","kclav","vpr","vrv","vkb","vhp","nfr","nen","fgs","vcw","fau","mir"];
 window.vLPref={get:function(){var c=zCtl("L",[]),o={};LP.forEach(function(k){if(k in c)o[k]=c[k]});return o},set:function(o){var c={};LP.forEach(function(k){if(o&&k in o)c[k]=o[k]});zSetCtl(c)}};
@@ -17587,6 +17587,38 @@ if(cp){var vx=null;[].forEach.call(cp.querySelectorAll("details>summary"),functi
  var c=document.getElementById("chm");try{c.checked=localStorage.getItem("vhomo")==="1"}catch(e){}
  c.addEventListener("change",function(){try{localStorage.setItem("vhomo",c.checked?"1":"0")}catch(e){}if(window.toast)toast(c.checked?"Chien : 1 coup par note":"Chien : motif")});
  try{if(window.LP&&LP.indexOf("chm")<0)LP.push("chm")}catch(e){}}
+})();
+</script>
+<script id="vkeyjs">
+(function(){
+var NM=["DO","DO♯","RÉ","MI♭","MI","FA","FA♯","SOL","LA♭","LA","SI♭","SI"];
+var PN=["DO SOL","RÉ♭ LA♭","RÉ LA","MI♭ SI♭","MI SI","FA DO","FA♯ DO♯","SOL RÉ","LA♭ MI♭","LA MI","SI♭ FA","SI FA♯"];
+var ORD=[0,7,2,9,4,11,5,10,3,8,1,6];
+function sh(pc){return ((pc+6)%12)-6}
+function LSg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+function LSs(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var ck=document.getElementById("ckey");
+if(ck){var cur=ck.value;ck.innerHTML=ORD.map(function(pc){return'<option value="'+sh(pc)+'">'+PN[pc]+'</option>'}).join("");ck.value=cur;if(ck.value!==cur&&cur!=="")ck.value="0"}
+var dsetRow=document.getElementById("dsa")&&document.getElementById("dsa").parentNode;
+var dp=null;
+if(dsetRow){var r=document.createElement("div");r.className="row";r.innerHTML='<label>Préréglage<select id="dpre"><option value="">—</option>'+ORD.map(function(pc){return'<option value="'+pc+'">'+PN[pc]+'</option>'}).join("")+'</select></label>';dsetRow.parentNode.insertBefore(r,dsetRow);dp=document.getElementById("dpre")}
+function setDr(want){try{Object.keys(dsel).forEach(function(q){if(want.indexOf(+q)<0){if(ac)dtog(+q);else delete dsel[q]}});want.forEach(function(q){if(!dsel[q]){if(ac)dtog(q);else dsel[q]=true}});try{drBtns()}catch(e){}}catch(e){}}
+function setRoot(pc){var t=document.getElementById("drt");if(t){t.value=String(pc);t.dispatchEvent(new Event("change"))}}
+if(dp)dp.addEventListener("change",function(){if(dp.value==="")return;var pc=+dp.value;setDr([pc,(pc+7)%12]);setRoot(pc)});
+function syncDp(){if(!dp)return;var k=Object.keys(dsel).map(Number).sort(function(a,b){return a-b}),v="";for(var pc=0;pc<12;pc++){var w=[pc,(pc+7)%12].sort(function(a,b){return a-b});if(k.length===2&&k[0]===w[0]&&k[1]===w[1]){v=String(pc);break}}if(dp.value!==v&&document.activeElement!==dp)dp.value=v}
+/* suivre la tonalité du morceau */
+var fol=LSg("vkf","1")!=="0";
+function mkSwitch(host,id){if(!host)return;var l=document.createElement("label");l.className="ck";l.style.cssText="display:flex;gap:8px;align-items:center;margin-top:6px";l.innerHTML='<input type="checkbox" id="'+id+'"> Suivre la tonalité du morceau';host.appendChild(l);var c=l.querySelector("input");c.checked=fol;c.addEventListener("change",function(){fol=c.checked;LSs("vkf",fol?"1":"0");[].forEach.call(document.querySelectorAll(".vkf"),function(x){x.checked=fol});last="";if(fol)poll()});c.className="vkf"}
+var acc=ck&&ck.closest(".accb");mkSwitch(acc,"vkfC");mkSwitch(document.getElementById("dsa")&&document.getElementById("dsa").parentNode.parentNode,"vkfD");
+var last="";
+function tonic(){var k=window.vDetKey&&window.vDetKey();if(!k)return null;return{pc:(((k[0]+(ktr||0))%12)+12)%12,min:!!k[1]}}
+function apply(t,first){if(ck){ck.value=String(sh(t.pc));ck.dispatchEvent(new Event("change"))}
+ try{P.forEach(function(q){q.nt=t.pc});var sn=document.getElementById("snt");if(sn&&P[ed])sn.value=P[ed].nt}catch(e){}
+ setDr([t.pc,(t.pc+7)%12]);setRoot(t.pc);syncDp();
+ try{if(!first&&window.toast)toast("Tonalité "+NM[t.pc].charAt(0)+NM[t.pc].slice(1).toLowerCase()+(t.min?" m":"")+" : Chien et Bourdons sur "+PN[t.pc])}catch(e){}}
+function poll(){if(!fol)return;var t=tonic();if(!t)return;var sig=(window.kTitle||"")+"|"+t.pc+"|"+t.min;if(sig===last)return;var first=!last;last=sig;apply(t,first)}
+setInterval(function(){try{poll();syncDp()}catch(e){}},500);
+window.vFollowKey=poll;
 })();
 </script>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
