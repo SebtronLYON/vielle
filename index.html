@@ -14736,7 +14736,7 @@ function defs0(){var rp=split(lbl("#hrp","Suivre reprises, D.S. et Coda : oui"))
  ].filter(function(d){return !d.hide&&d.g!=="Jouer"&&d.g!=="Zones"&&!(d.forget&&!(window.vSongCfg&&window.vSongCfg.has()))})}
 function hmp(a){var b=mp.querySelector('[data-a="'+a+'"]');if(b)b.click()}
 var M=document.createElement("div");M.id="vmenu";M.hidden=true;M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");M.setAttribute("aria-label","Menu");
-M.innerHTML='<div class="vmw"><div class="vmb"><i>'+zi("L")+'</i><div><b>Vielle à roue</b><small>outil pédagogique · <span id="vver">v1.20 · déc. 2026</span></small></div></div><div class="vmh"><h2>Menu</h2><button type="button" id="vmfs" aria-label="Plein écran" title="Plein écran">'+IC.fs+'</button><button type="button" id="vmx" aria-label="Fermer le menu">✕</button></div><input type="search" id="vmq" placeholder="Rechercher dans le menu…" aria-label="Rechercher dans le menu" autocomplete="off"><div id="vmbody"></div><div class="vmab" id="vmab" hidden></div></div>';
+M.innerHTML='<div class="vmw"><div class="vmb"><i>'+zi("L")+'</i><div><b>Vielle à roue</b><small>outil pédagogique · <span id="vver">v1.21 · déc. 2026</span></small></div></div><div class="vmh"><h2>Menu</h2><button type="button" id="vmfs" aria-label="Plein écran" title="Plein écran">'+IC.fs+'</button><button type="button" id="vmx" aria-label="Fermer le menu">✕</button></div><input type="search" id="vmq" placeholder="Rechercher dans le menu…" aria-label="Rechercher dans le menu" autocomplete="off"><div id="vmbody"></div><div class="vmab" id="vmab" hidden></div></div>';
 document.body.appendChild(M);
 $("vmfs").firstChild.style.cssText="width:22px;height:22px";
 function render(){var D=defs(),body=$("vmbody"),g=null,h="",cur=null,q=(($("vmq")||{}).value||"").trim().toLowerCase();if(q){D=D.filter(function(d){return(d.t+" "+(d.s||"")+" "+d.g).toLowerCase().indexOf(q)>=0})}var advo=adv||!!q;if(!D.length){body.innerHTML='<div class="vmempty">Rien ne correspond à « '+q.replace(/[<>&]/g,"")+' ».</div>';return}
@@ -18692,7 +18692,7 @@ window.vSync={open:open,close:close,feed:onMsg,cfg:C,setOn:setOn,label:function(
         <part-group number="3" type="stop"/>
     </part-list>
     <part id="P1">
-        <measure number="1" width="525">
+        <measure number="1" width="530">
             <print page-number="1">
                 <system-layout>
                     <system-margins>
@@ -18706,7 +18706,7 @@ window.vSync={open:open,close:close,feed:onMsg,cfg:C,setOn:setOn,label:function(
             <attributes>
                 <divisions>2</divisions>
                 <key>
-                    <fifths>-2</fifths>
+                    <fifths>-3</fifths>
                     <mode>minor</mode>
                 </key>
                 <time>
@@ -18794,7 +18794,7 @@ window.vSync={open:open,close:close,feed:onMsg,cfg:C,setOn:setOn,label:function(
                 </lyric>
             </note>
         </measure>
-        <measure number="2" width="472">
+        <measure number="2" width="466">
             <print new-system="no"/>
             <attributes>
                 <divisions>4</divisions>
@@ -18934,12 +18934,12 @@ window.vSync={open:open,close:close,feed:onMsg,cfg:C,setOn:setOn,label:function(
         </measure>
     </part>
     <part id="P2">
-        <measure number="1" width="525">
+        <measure number="1" width="530">
             <print new-page="yes"/>
             <attributes>
                 <divisions>4</divisions>
                 <key>
-                    <fifths>-2</fifths>
+                    <fifths>-3</fifths>
                     <mode>minor</mode>
                 </key>
                 <time>
@@ -19045,7 +19045,7 @@ window.vSync={open:open,close:close,feed:onMsg,cfg:C,setOn:setOn,label:function(
                 <staff>1</staff>
             </note>
         </measure>
-        <measure number="2" width="472">
+        <measure number="2" width="466">
             <print new-system="no"/>
             <note>
                 <pitch>
@@ -19070,7 +19070,6 @@ window.vSync={open:open,close:close,feed:onMsg,cfg:C,setOn:setOn,label:function(
                 <duration>1</duration>
                 <voice>1</voice>
                 <type>16th</type>
-                <accidental>flat</accidental>
                 <stem>down</stem>
                 <staff>1</staff>
                 <beam number="1">end</beam>
