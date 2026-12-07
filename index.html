@@ -495,7 +495,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
  </div>
  <div class="kchips">
   <div class="kseg g1" role="group" aria-label="Afficher"><label class="kc kt" title="Partition"><input type="checkbox" id="vsc" checked><span class="kg"><svg viewBox="0 0 28 26" aria-hidden="true"><path d="M2 5h24M2 9.5h24M2 14h24M2 18.5h24M2 23h24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" opacity=".6" fill="none"/><ellipse cx="8.5" cy="20.7" rx="3.5" ry="2.7" fill="currentColor" transform="rotate(-20 8.5 20.7)"/><path d="M11.6 20V5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><ellipse cx="19.5" cy="15.5" rx="3.5" ry="2.7" fill="currentColor" transform="rotate(-20 19.5 15.5)"/><path d="M22.6 14.8V2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></label><label class="kc kt" id="kcl" title="Clavier de vielle à roue — clic long : changer de clavier"><input type="checkbox" id="kclav" checked><span class="kg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 4.5v15M15 4.5v15" stroke="currentColor" stroke-width="1.5"/><rect x="7.3" y="4.5" width="3.4" height="8.5" rx="1.1" fill="currentColor"/><rect x="13.3" y="4.5" width="3.4" height="8.5" rx="1.1" fill="currentColor"/></svg></span></label><label class="kc kt" title="Piano roll : les notes défilent sur une grille de hauteurs"><input type="checkbox" id="vpr"><span class="kg"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2.5" y="4.5" width="9.5" height="3.4" rx="1.7"/><rect x="8.5" y="10.3" width="13" height="3.4" rx="1.7"/><rect x="4.5" y="16.1" width="7.5" height="3.4" rx="1.7"/><rect x="14.5" y="16.1" width="7" height="3.4" rx="1.7" opacity=".6"/></g></svg></span></label><label class="kc" hidden><input type="checkbox" id="vrv" checked><span>Vielle</span></label><label class="kc" hidden><input type="checkbox" id="vkb"><span>Piano</span></label><label class="kc" hidden><input type="checkbox" id="vhp" checked><span>Main</span></label></div>
-  <div class="kseg g2" role="group" aria-label="Noms des notes"><label class="kc kt" title="Noms Do Ré Mi"><input type="checkbox" id="nfr"><span class="kx">DO<br>RÉ<br>MI</span></label><label class="kc kt" title="Noms C D E"><input type="checkbox" id="nen" checked><span class="kx">C<br>D<br>E</span></label><label class="kc kt" title="Doigtés automatiques + panneau main gauche ; toucher une touche de la vue vielle change son doigté (0 = à vide)"><input type="checkbox" id="fgs" checked><span class="kg" id="kgH"></span></label><label class="kc kt" title="Afficher aussi la partition du chien (coup de poignet) sous la partition du clavier"><input type="checkbox" id="vcw"><span class="kg"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="6.5" cy="9.5" rx="2.1" ry="2.7"/><ellipse cx="12" cy="6.5" rx="2.1" ry="2.7"/><ellipse cx="17.5" cy="9.5" rx="2.1" ry="2.7"/><path d="M12 11.5c-3.4 0-6 3.2-6 5.5 0 1.8 1.7 2.4 3.2 2.1.9-.2 1.7-.5 2.8-.5s1.9.3 2.8.5c1.5.3 3.2-.3 3.2-2.1 0-2.3-2.6-5.5-6-5.5z"/></g></svg></span></label><label class="kc" hidden><input type="checkbox" id="fau" checked><span>Auto</span></label></div>
+  <div class="kseg g2" role="group" aria-label="Noms des notes"><label class="kc kt" title="Noms Do Ré Mi"><input type="checkbox" id="nfr" checked><span class="kx">DO<br>RÉ<br>MI</span></label><label class="kc kt" title="Noms C D E"><input type="checkbox" id="nen"><span class="kx">C<br>D<br>E</span></label><label class="kc kt" title="Doigtés automatiques + panneau main gauche ; toucher une touche de la vue vielle change son doigté (0 = à vide)"><input type="checkbox" id="fgs" checked><span class="kg" id="kgH"></span></label><label class="kc kt" title="Afficher aussi la partition du chien (coup de poignet) sous la partition du clavier"><input type="checkbox" id="vcw"><span class="kg"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="6.5" cy="9.5" rx="2.1" ry="2.7"/><ellipse cx="12" cy="6.5" rx="2.1" ry="2.7"/><ellipse cx="17.5" cy="9.5" rx="2.1" ry="2.7"/><path d="M12 11.5c-3.4 0-6 3.2-6 5.5 0 1.8 1.7 2.4 3.2 2.1.9-.2 1.7-.5 2.8-.5s1.9.3 2.8.5c1.5.3 3.2-.3 3.2-2.1 0-2.3-2.6-5.5-6-5.5z"/></g></svg></span></label><label class="kc" hidden><input type="checkbox" id="fau" checked><span>Auto</span></label></div>
   <label class="kc" hidden><input type="checkbox" id="mir"><span>Spectateur</span></label>
   <div class="kvmn" id="kcmn" role="menu" hidden><button type="button" role="menuitemradio" data-k="rv">Clavier de vielle à roue</button><button type="button" role="menuitemradio" data-k="kb">Clavier de piano</button></div>
   </div></div>
@@ -2049,6 +2049,7 @@ function parse(text,fname){
  var title=tx(root,"movement-title")||tx(root,"work work-title")||fname.replace(/\.[^.]+$/,"");
  var parts=chs(root,"part");if(!parts.length)throw new Error("Aucune portée trouvée dans le fichier.");
  var part=parts[0],best=-1;parts.forEach(function(p){var c=p.querySelectorAll("note > pitch").length;if(c>best){best=c;part=p}});
+ var pi0=window.__vxPart;window.__vxPart=null;var pnames=parts.map(function(p,k){var sp=root.querySelector('score-part[id="'+p.getAttribute("id")+'"] part-name');return(sp&&sp.textContent.trim())||("Voix "+(k+1))});if(pi0!=null&&parts[pi0])part=parts[pi0];
  var chrom=0;{var tr=part.querySelector("attributes transpose");if(tr)chrom=(+ct(tr,"chromatic")||0)+12*(+ct(tr,"octave-change")||0)}
  var div=1,beats=4,bt=4,fifths=null,mode="major",tempo=null,absQ=0,curEnd=null,voice=null;
  var M=[],N=[],C=[],hasLy=false;
@@ -2111,7 +2112,7 @@ function parse(text,fname){
  if(!N.length)throw new Error("Aucune note de mélodie trouvée dans ce fichier.");
  /* ties */
  var open={},NN=[];N.forEach(function(n){var o=open[n.midi];if(n.te&&o&&Math.abs(o.q+o.dur-n.q)<1e-6){o.dur+=n.dur;if(!n.ts)delete open[n.midi];return}if(n.ts)open[n.midi]=n;NN.push(n)});
- return{title:title,tempo:Math.max(30,Math.min(240,Math.round(tempo||100))),beats:M[0].beats,bt:M[0].beatType,fifths:fifths||0,mode:mode,measures:M,notes:NN,chords:C,hasLy:hasLy}}
+ return{title:title,tempo:Math.max(30,Math.min(240,Math.round(tempo||100))),beats:M[0].beats,bt:M[0].beatType,fifths:fifths||0,mode:mode,measures:M,notes:NN,chords:C,hasLy:hasLy,parts:pnames,pi:parts.indexOf(part),src:text}}
 /* ---- ordre de lecture (reprises, fins 1/2, D.C., D.S., Coda, Fine) ---- */
 function hasRep(M){return M.some(function(m){return m.fwd||m.bwd||m.dc||m.ds||m.endings})}
 function playOrder(M){var n=M.length,gmax=new Array(n).fill(0);
@@ -14735,7 +14736,7 @@ function defs0(){var rp=split(lbl("#hrp","Suivre reprises, D.S. et Coda : oui"))
  ].filter(function(d){return !d.hide&&d.g!=="Jouer"&&d.g!=="Zones"&&!(d.forget&&!(window.vSongCfg&&window.vSongCfg.has()))})}
 function hmp(a){var b=mp.querySelector('[data-a="'+a+'"]');if(b)b.click()}
 var M=document.createElement("div");M.id="vmenu";M.hidden=true;M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");M.setAttribute("aria-label","Menu");
-M.innerHTML='<div class="vmw"><div class="vmb"><i>'+zi("L")+'</i><div><b>Vielle à roue</b><small>outil pédagogique · <span id="vver">v1.18 · déc. 2026</span></small></div></div><div class="vmh"><h2>Menu</h2><button type="button" id="vmfs" aria-label="Plein écran" title="Plein écran">'+IC.fs+'</button><button type="button" id="vmx" aria-label="Fermer le menu">✕</button></div><input type="search" id="vmq" placeholder="Rechercher dans le menu…" aria-label="Rechercher dans le menu" autocomplete="off"><div id="vmbody"></div><div class="vmab" id="vmab" hidden></div></div>';
+M.innerHTML='<div class="vmw"><div class="vmb"><i>'+zi("L")+'</i><div><b>Vielle à roue</b><small>outil pédagogique · <span id="vver">v1.19 · déc. 2026</span></small></div></div><div class="vmh"><h2>Menu</h2><button type="button" id="vmfs" aria-label="Plein écran" title="Plein écran">'+IC.fs+'</button><button type="button" id="vmx" aria-label="Fermer le menu">✕</button></div><input type="search" id="vmq" placeholder="Rechercher dans le menu…" aria-label="Rechercher dans le menu" autocomplete="off"><div id="vmbody"></div><div class="vmab" id="vmab" hidden></div></div>';
 document.body.appendChild(M);
 $("vmfs").firstChild.style.cssText="width:22px;height:22px";
 function render(){var D=defs(),body=$("vmbody"),g=null,h="",cur=null,q=(($("vmq")||{}).value||"").trim().toLowerCase();if(q){D=D.filter(function(d){return(d.t+" "+(d.s||"")+" "+d.g).toLowerCase().indexOf(q)>=0})}var advo=adv||!!q;if(!D.length){body.innerHTML='<div class="vmempty">Rien ne correspond à « '+q.replace(/[<>&]/g,"")+' ».</div>';return}
@@ -19866,12 +19867,60 @@ function fit(){if(L.offsetParent===null)return;
  if(L.getBoundingClientRect().width<1000){split();return}
  merge();
  /* si ça déborde, on revient à deux lignes */
- if(h.scrollWidth>h.clientWidth+2)split()}
+ var hl=h.querySelector(".hl"),lim=hl?hl.getBoundingClientRect().right:0,mn=1e9;
+ [].forEach.call(kt.querySelectorAll("label.kc,#kvbtn,.kpl,#kTd,.kright>*"),function(e){var r=e.getBoundingClientRect();if(r.width>0&&r.left<mn)mn=r.left});
+ if(h.scrollWidth>h.clientWidth+2||kt.scrollWidth>kt.clientWidth+2||mn<lim-1)split()}
+window.vOneFit=fit;
 var t;function later(){clearTimeout(t);t=setTimeout(fit,120)}
 window.addEventListener("resize",later);
 new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:["data-vz"]});
 new MutationObserver(later).observe(h,{childList:true,subtree:true,characterData:true});
 setTimeout(fit,400);setTimeout(fit,1500);
+})();
+</script>
+<style id="vvoixcss">
+#kVx:not(.on){display:none!important}
+</style>
+<script id="vvoixjs">
+(function(){var $=function(i){return document.getElementById(i)};
+var mes=$("kMes");if(!mes)return;
+var b=document.createElement("button");b.type="button";b.id="kVx";b.className=mes.className;
+b.innerHTML='<small>VOIX</small><b></b>';
+mes.parentNode.insertBefore(b,mes);
+/* copie le style de la pastille "Partie" (même structure interne si possible) */
+var ref=$("kPart");if(ref){b.className=ref.className;b.style.cssText=""}
+function S(){return window.vXml&&window.vXml.S}
+var lastOn=null;function upd(){var s=S(),n=s&&s.parts?s.parts.length:0;if(lastOn!==(n>1)){lastOn=n>1;setTimeout(function(){window.vOneFit&&window.vOneFit()},200)}
+ if(n>1){b.classList.add("on");b.querySelector("small").textContent="VOIX "+(s.pi+1)+"/"+n;b.querySelector("b").textContent=s.parts[s.pi];b.title="Voix / piste du fichier : cliquer pour passer à la suivante";b.setAttribute("aria-label","Voix "+(s.pi+1)+" sur "+n+" : "+s.parts[s.pi]+". Cliquer pour la suivante.")}
+ else b.classList.remove("on")}
+function go(i){var s=S();if(!s||!s.src||!s.parts)return;
+ var f=(window.__vxraw&&window.__vxraw.f)||"x.xml";
+ try{window.__vxPart=i;var s2=window.vXml.parse(s.src,f);window.vXml.S=s2;
+  if(window.playing&&window.tglPlay)try{window.tglPlay()}catch(e){}
+  window.vXml.load(s2,true)}catch(e){console.error(e)}
+ upd()}
+b.onclick=function(){var s=S();if(!s)return;go((s.pi+1)%s.parts.length)};
+var m=$("mxs");if(m)new MutationObserver(upd).observe(m,{childList:true,characterData:true,subtree:true});
+setInterval(upd,1500);upd();
+})();
+</script>
+<style id="vtrwcss">
+#vtrw{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(10px);width:min(92vw,520px);display:flex;gap:12px;align-items:flex-start;background:var(--card,#222);color:var(--fg,#fff);border:2px solid #FFD23F;border-radius:14px;padding:12px 14px;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 12px 36px #000b;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:330}
+#vtrw.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+#vtrw i{font-style:normal;font-size:20px;line-height:1}
+#vtrw button{margin-left:auto;background:transparent;border:0;color:inherit;font-size:18px;cursor:pointer;padding:0 2px}
+</style>
+<script id="vtrwjs">
+(function(){var $=function(i){return document.getElementById(i)};
+var e=document.createElement("div");e.id="vtrw";e.setAttribute("role","status");
+e.innerHTML='<i>⚠️</i><span>Attention : en changeant la tonalité, les doigtés affichés seront calculés automatiquement et probablement avec des erreurs.</span><button type="button" aria-label="Fermer">✕</button>';
+document.body.appendChild(e);var t;
+function hide(){e.classList.remove("on")}
+e.querySelector("button").onclick=hide;
+function hasFx(){try{return kScore().sc.some(function(s){return s.fx!=null})}catch(x){return false}}
+function warn(){if(!hasFx())return;e.classList.add("on");clearTimeout(t);t=setTimeout(hide,8000)}
+["kTd","kTu","kTv","trm","trp"].forEach(function(id){var b=$(id);if(b)b.addEventListener("click",warn,true)});
+var tr=$("tr");if(tr)tr.addEventListener("change",warn);
 })();
 </script>
 <script>if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
