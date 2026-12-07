@@ -14734,7 +14734,7 @@ function defs0(){var rp=split(lbl("#hrp","Suivre reprises, D.S. et Coda : oui"))
  ].filter(function(d){return !d.hide&&d.g!=="Jouer"&&d.g!=="Zones"&&!(d.forget&&!(window.vSongCfg&&window.vSongCfg.has()))})}
 function hmp(a){var b=mp.querySelector('[data-a="'+a+'"]');if(b)b.click()}
 var M=document.createElement("div");M.id="vmenu";M.hidden=true;M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");M.setAttribute("aria-label","Menu");
-M.innerHTML='<div class="vmw"><div class="vmb"><i>'+zi("L")+'</i><div><b>Vielle à roue</b><small>outil pédagogique · <span id="vver">v1.10 · déc. 2026</span></small></div></div><div class="vmh"><h2>Menu</h2><button type="button" id="vmfs" aria-label="Plein écran" title="Plein écran">'+IC.fs+'</button><button type="button" id="vmx" aria-label="Fermer le menu">✕</button></div><input type="search" id="vmq" placeholder="Rechercher dans le menu…" aria-label="Rechercher dans le menu" autocomplete="off"><div id="vmbody"></div><div class="vmab" id="vmab" hidden></div></div>';
+M.innerHTML='<div class="vmw"><div class="vmb"><i>'+zi("L")+'</i><div><b>Vielle à roue</b><small>outil pédagogique · <span id="vver">v1.11 · déc. 2026</span></small></div></div><div class="vmh"><h2>Menu</h2><button type="button" id="vmfs" aria-label="Plein écran" title="Plein écran">'+IC.fs+'</button><button type="button" id="vmx" aria-label="Fermer le menu">✕</button></div><input type="search" id="vmq" placeholder="Rechercher dans le menu…" aria-label="Rechercher dans le menu" autocomplete="off"><div id="vmbody"></div><div class="vmab" id="vmab" hidden></div></div>';
 document.body.appendChild(M);
 $("vmfs").firstChild.style.cssText="width:22px;height:22px";
 function render(){var D=defs(),body=$("vmbody"),g=null,h="",cur=null,q=(($("vmq")||{}).value||"").trim().toLowerCase();if(q){D=D.filter(function(d){return(d.t+" "+(d.s||"")+" "+d.g).toLowerCase().indexOf(q)>=0})}var advo=adv||!!q;if(!D.length){body.innerHTML='<div class="vmempty">Rien ne correspond à « '+q.replace(/[<>&]/g,"")+' ».</div>';return}
@@ -17571,7 +17571,10 @@ window.vSmpHold=function(m){var t0=ac.currentTime+.003,x=mk(m,t0);if(!x)return{s
 
 /* son au pas-à-pas (clic portée, flèches, boutons NOTE) */
 (function(){var lastT=0;
-function snd(i){try{if(playing||!window.kScore)return;var sc=kScore().sc,n=sc[i];if(!n)return;var now=performance.now();if(now-lastT<120)return;lastT=now;var m=n.m+kScore().k;if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();var h=kPlay(m);setTimeout(function(){kRel(m,h)},provDur())}catch(e){}}
+function snd(i){try{if(playing||!window.kScore)return;var sc=kScore().sc,n=sc[i];if(!n)return;var now=performance.now();if(now-lastT<120)return;lastT=now;var m=n.m+kScore().k;if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();var h=kPlay(m);setTimeout(function(){kRel(m,h)},provDur());
+ if($("vsk").checked&&$("vkm").value!=="off"){var mdv=$("vkm").value,t0=ac.currentTime+.03,dd=.45,fv=fvN(n),nm=noteName(m);
+  if($("vmd").value==="web"){try{if(mdv!=="fing")spk(($("vox").value==="fr-FR"&&FRN[nm])?FRN[nm]:nm,Math.max(.3,Math.min(2,Math.pow(2,(m-64)/24))));else if(fv!==null)spk(String(fv),1)}catch(e2){}}
+  else{if(mdv!=="fing")say(t0,nm,2,0,"L",m,dd);if(mdv!=="note"&&fv!==null)say(mdv==="both"?t0+Math.min(.3,dd*.6):t0,String(fv),2,0,"L",null,Math.min(.3,dd));vflush()}}}catch(e){}}
 function provDur(){return 450}
 var o=window.selNoteX;if(o){window.selNoteX=function(i,pin){var r=o.apply(this,arguments);snd(i);return r}}
 var oo=window.openNote;if(oo){window.openNote=function(n){var r=oo.apply(this,arguments);try{snd(kScore().sc.indexOf(n))}catch(e){}return r}}
