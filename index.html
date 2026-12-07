@@ -790,10 +790,10 @@ function vAF0(){if(!$("fau")||!$("fau").checked||!score.length)return;
  const ns=score.map(s=>({s,m:s.m+ktr})).sort((a,b)=>a.s.t-b.s.t||a.m-b.m);
  ns.forEach(n=>{if(n.m===lo)n.s.f=0});
  const kn=ns.filter(n=>n.m>lo&&n.m<lo+KN),ph=[];let cur=[],pe=-1e9;
- kn.forEach(n=>{const gap=(n.s.t-pe)*ref/60;if(cur.length&&gap>.3){ph.push(cur);cur=[]}cur.push(n);pe=Math.max(pe,n.s.t+n.s.d)});if(cur.length)ph.push(cur);
+ kn.forEach(n=>{const gap=(n.s.t-pe)*ref/60;if(cur.length&&gap>1.01){ph.push(cur);cur=[]}cur.push(n);pe=Math.max(pe,n.s.t+n.s.d)});if(cur.length)ph.push(cur);
  let bid=0;const cnt={};
  ph.forEach(P=>{const top=Math.max(...P.map(n=>n.m)),n=P.length;
-  const info=(i,j)=>{const set=[...new Set(P.slice(i,j).map(x=>x.m))].sort((a,b)=>a-b),hasTop=orn&&set.includes(top),cap=hasTop?3:4;if(set.length>cap||set[set.length-1]-set[0]>8)return null;let c=10;set.forEach((m,k)=>{if(acc(m)&&k!==set.length-1)c+=14});return{set,hasTop,c}};
+  const info=(i,j)=>{const set=[...new Set(P.slice(i,j).map(x=>x.m))].sort((a,b)=>a-b),hasTop=orn&&set.includes(top)&&set.length<=3,cap=4;if(set.length>cap||set[set.length-1]-set[0]>8)return null;let c=10;set.forEach((m,k)=>{if(acc(m)&&k!==set.length-1)c+=4});return{set,hasTop,c}};
   const f=Array(n+1).fill(1e9),bk=Array(n+1).fill(0);f[0]=0;
   for(let j=1;j<=n;j++)for(let i=j-1;i>=0;i--){const b=info(i,j);if(!b)break;if(f[i]+b.c<=f[j]){f[j]=f[i]+b.c;bk[j]=i}}
   const bl=[];for(let j=n;j>0;j=bk[j])bl.unshift([bk[j],j]);
@@ -14737,7 +14737,7 @@ function defs0(){var rp=split(lbl("#hrp","Suivre reprises, D.S. et Coda : oui"))
  ].filter(function(d){return !d.hide&&d.g!=="Jouer"&&d.g!=="Zones"&&!(d.forget&&!(window.vSongCfg&&window.vSongCfg.has()))})}
 function hmp(a){var b=mp.querySelector('[data-a="'+a+'"]');if(b)b.click()}
 var M=document.createElement("div");M.id="vmenu";M.hidden=true;M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");M.setAttribute("aria-label","Menu");
-M.innerHTML='<div class="vmw"><div class="vmb"><i>'+zi("L")+'</i><div><b>Vielle à roue</b><small>outil pédagogique · <span id="vver">v1.22 · déc. 2026</span></small></div></div><div class="vmh"><h2>Menu</h2><button type="button" id="vmfs" aria-label="Plein écran" title="Plein écran">'+IC.fs+'</button><button type="button" id="vmx" aria-label="Fermer le menu">✕</button></div><input type="search" id="vmq" placeholder="Rechercher dans le menu…" aria-label="Rechercher dans le menu" autocomplete="off"><div id="vmbody"></div><div class="vmab" id="vmab" hidden></div></div>';
+M.innerHTML='<div class="vmw"><div class="vmb"><i>'+zi("L")+'</i><div><b>Vielle à roue</b><small>outil pédagogique · <span id="vver">v1.23 · déc. 2026</span></small></div></div><div class="vmh"><h2>Menu</h2><button type="button" id="vmfs" aria-label="Plein écran" title="Plein écran">'+IC.fs+'</button><button type="button" id="vmx" aria-label="Fermer le menu">✕</button></div><input type="search" id="vmq" placeholder="Rechercher dans le menu…" aria-label="Rechercher dans le menu" autocomplete="off"><div id="vmbody"></div><div class="vmab" id="vmab" hidden></div></div>';
 document.body.appendChild(M);
 $("vmfs").firstChild.style.cssText="width:22px;height:22px";
 function render(){var D=defs(),body=$("vmbody"),g=null,h="",cur=null,q=(($("vmq")||{}).value||"").trim().toLowerCase();if(q){D=D.filter(function(d){return(d.t+" "+(d.s||"")+" "+d.g).toLowerCase().indexOf(q)>=0})}var advo=adv||!!q;if(!D.length){body.innerHTML='<div class="vmempty">Rien ne correspond à « '+q.replace(/[<>&]/g,"")+' ».</div>';return}
